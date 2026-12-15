@@ -541,6 +541,16 @@ body.has-return { padding-bottom: 6rem; }
 @media (prefers-reduced-motion: no-preference) { .wcfig.in .wc-wave { animation: wcwave 2.5s ease-out 2; } }
 @keyframes wcwave { 0% { opacity:.8; transform: scale(1); } 100% { opacity:0; transform: scale(2.4); } }
 </style>
+<!-- pwa:start -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#121A2B">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Numbering Our Days">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- pwa:end -->
 </head>
 <body>
 
@@ -4676,5 +4686,14 @@ show();
   window.addEventListener("hashchange",()=>setTimeout(check,50)); check();
 })();
 </script>
+<!-- pwa:start -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+<!-- pwa:end -->
 </body>
 </html>
