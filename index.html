@@ -3754,6 +3754,7 @@ function buildNow() {
   else if (slot === "Morning") daily = ["Shacharit, setting the day as a vessel", "#shacharit"];
   else if (slot === "Afternoon") daily = ["Mincha, a pause in the thick of the day" + (z ? " · until sunset, " + fmt(z.sunset) : ""), "#mincha"];
   else if (slot === "Evening") daily = ["Maariv, letting the day’s doing fall away", "#maariv"];
+  else daily = ["Maariv, if it is still waiting · it may be prayed until dawn, then rest", "#maariv"];
   if (daily) row("Daily", "This hour", daily[0], daily[1]);
 
   // Weekly
@@ -3907,6 +3908,8 @@ function buildNow() {
       else if (G.includes("income")) row("Cosmic", "The Tzedakah Box", "When income arrives · set aside a tithe", "#pushka");
       else row("Cosmic", "The Tzedakah Box", "A coin of tzedakah, and the sparks it raises", "#pushka"); }
   }
+  /* Same order as the Sacred Time mandala and the Right now strip */
+  ["Momentary", "Daily", "Weekly", "Monthly", "Yearly", "Lifespan", "Generational", "Cosmic"].forEach(c => { const g = list.querySelector('.now-group[data-c="' + c + '"]'); if (g) list.appendChild(g); });
   renderMonthly(hd);
   arrangeShelves();
 }
