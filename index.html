@@ -232,6 +232,12 @@ body.night .sacred-btn { border-color: var(--night-line); background: var(--nigh
 .sacred-btn:focus-visible { outline: 3px solid var(--day-accent); outline-offset: 2px; }
 .sacred-btn svg { width: 2.1rem; height: 2.1rem; display: block; }
 #nt-flame { transform-box: fill-box; transform-origin: 50% 100%; }
+body.nt-night #nt-btn svg { filter: drop-shadow(0 0 5px rgba(244,194,90,.85)); }
+body.nt-night #nt-glow { r: 12; opacity: .8; }
+body.nt-night #nt-flame { fill: #f7b733; }
+@media (prefers-reduced-motion: no-preference) { body.nt-night #nt-glow { animation-name: nt-glow-night; } }
+@keyframes nt-glow-night { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
+#sacred .sd-note { font-style: italic; text-align: center; font-size: .95rem; margin: 1.6rem 0 .4rem; opacity: .8; }
 @media (prefers-reduced-motion: no-preference) { #nt-flame { animation: nt-flicker 2.4s ease-in-out infinite; } #nt-glow { animation: nt-glow 2.4s ease-in-out infinite; } }
 @keyframes nt-flicker { 0%,100% { transform: scale(1,1); } 25% { transform: scale(.94,1.06); } 50% { transform: scale(1.04,.92); } 75% { transform: scale(.97,1.03); } }
 @keyframes nt-glow { 0%,100% { opacity: .45; } 50% { opacity: .7; } }
@@ -4814,7 +4820,7 @@ show();
     const it = document.getElementById("sd-intro"); it.textContent = ""; [].concat(d.intro).forEach((t, j) => { const q = document.createElement("span"); q.className = "sd-v"; q.textContent = t; it.appendChild(q); });
     const cl = document.getElementById("sd-close"); cl.textContent = ""; cl.className = d.closeLines ? "en-day sd-close" : "small-day sd-close";
     if (d.closeLines) d.closeLines.forEach(t => { const q = document.createElement("span"); q.style.display = "block"; q.textContent = t; cl.appendChild(q); }); else cl.textContent = d.close;
-    const b = document.getElementById("sd-body"); b.textContent = "";
+    const b = document.getElementById("sd-body"); b.textContent = ""; const nb = document.createElement("p"); nb.className = "sd-note"; nb.textContent = "The Hebrew is the original text; the English is a contemplative rendering."; b.appendChild(nb);
     d.parts.forEach(([t, he, tr, en]) => {
       const h = document.createElement("h3"); h.textContent = t; b.appendChild(h);
       const pr = document.createElement("div"); pr.className = "prayer";
@@ -4828,6 +4834,11 @@ show();
   }
   document.getElementById("mz-btn").addEventListener("click", () => open("mezuzah"));
   document.getElementById("nt-btn").addEventListener("click", () => open("nertamid"));
+  const ntNight = () => { const now = new Date(); let night = null;
+    try { const pl = pickPlace(); if (pl && pl[2] !== null) { const z = zmanim(now, pl[2], pl[3]); if (z) night = now >= z.sunset || now < z.sunrise; } } catch (e) {}
+    if (night === null) { const h = now.getHours(); night = h >= 18 || h < 6; }
+    document.body.classList.toggle("nt-night", night); };
+  ntNight(); setInterval(ntNight, 60000);
   document.getElementById("sd-x").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   const atHome = () => { const h = (location.hash || "#home").split("/")[0]; document.body.classList.toggle("at-home", h === "#home" || h === "#" || !views[h.slice(1)] && !document.querySelector("main.view:not([hidden]):not(#view-home)")); };
