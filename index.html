@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Numbering Our Days</title>
 <meta name="claude:search" content="A free contemplative practice app adapting Judaic wisdom for healing and resilience, with rooms for sacred time, sacred songs, reflection on one's life and community circles. Large type, one practice per screen, songs and prayers in Hebrew and English.">
 <link rel="artifact-thumbnail" href="media/share.jpg">
@@ -586,6 +586,13 @@ body.has-return { padding-bottom: 6rem; }
 .wcfig.rest .wc-p { transform: scale(1.15); transition-duration: 2s; }
 @media (prefers-reduced-motion: no-preference) { .wcfig.in .wc-wave { animation: wcwave 2.5s ease-out 2; } }
 @keyframes wcwave { 0% { opacity:.8; transform: scale(1); } 100% { opacity:0; transform: scale(2.4); } }
+/* Installed app on iPhone/iPad: keep the bar solid under the status bar and clear of the notch and home indicator */
+.wrap { padding-left: max(1.1rem, env(safe-area-inset-left, 0px)); padding-right: max(1.1rem, env(safe-area-inset-right, 0px)); }
+header.bar { padding-top: calc(.7rem + env(safe-area-inset-top, 0px)); margin-left: calc(-1 * max(1.1rem, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(1.1rem, env(safe-area-inset-right, 0px))); padding-left: max(1.1rem, env(safe-area-inset-left, 0px)); padding-right: max(1.1rem, env(safe-area-inset-right, 0px)); }
+@media (max-width: 520px) { header.bar { padding-top: calc(.55rem + env(safe-area-inset-top, 0px)); padding-left: max(.8rem, env(safe-area-inset-left, 0px)); padding-right: max(.8rem, env(safe-area-inset-right, 0px)); } }
+.return-bar { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+.wheel-full button { top: calc(.8rem + env(safe-area-inset-top, 0px)); }
+.wrap { padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px)); }
 </style>
 <!-- pwa:start -->
 <link rel="manifest" href="manifest.webmanifest">
