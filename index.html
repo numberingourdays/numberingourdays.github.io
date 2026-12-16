@@ -226,6 +226,32 @@ h2 { font-size: 1.35em; }
 #cz-about .mo-collapse-body .tr-day, #cz-about .mo-collapse-body .en-day { margin-top: -.6rem; }
 #view-ocean .card-day .prayer { display: grid; gap: .7rem; margin-top: .8rem; }
 #view-ocean .card-day .prayer p { margin: 0; }
+
+.sacred-btn { min-height: 48px; min-width: 48px; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; border-radius: 10px; border: 2px solid var(--day-line); background: var(--day-card); }
+body.night .sacred-btn { border-color: var(--night-line); background: var(--night-card); }
+.sacred-btn:focus-visible { outline: 3px solid var(--day-accent); outline-offset: 2px; }
+.sacred-btn svg { width: 2.1rem; height: 2.1rem; display: block; }
+#nt-flame { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) { #nt-flame { animation: nt-flicker 2.4s ease-in-out infinite; } #nt-glow { animation: nt-glow 2.4s ease-in-out infinite; } }
+@keyframes nt-flicker { 0%,100% { transform: scale(1,1); } 25% { transform: scale(.94,1.06); } 50% { transform: scale(1.04,.92); } 75% { transform: scale(.97,1.03); } }
+@keyframes nt-glow { 0%,100% { opacity: .45; } 50% { opacity: .7; } }
+body:not(.at-home) .sacred-btn { display: none; }
+body.at-home header.bar { flex-wrap: nowrap; }
+body.at-home header.bar > .navbtns, body.at-home header.bar > span:empty { display: none; }
+body.at-home .size > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+dialog#sacred { width: min(40rem, calc(100% - 1.6rem)); max-height: 88vh; border: 1px solid var(--day-line); border-radius: 18px; background: var(--day-card); color: var(--day-ink); padding: 1.3rem 1.2rem 1.6rem; }
+body.night dialog#sacred { background: var(--night-card); color: var(--night-ink); border-color: var(--night-line); }
+dialog#sacred::backdrop { background: rgba(10, 14, 24, .55); }
+#sacred .sd-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .4rem; }
+#sacred h2 { margin: 0; }
+#sacred .sd-x { font: inherit; font-size: .95em; padding: .45rem .9rem; border-radius: 10px; border: 1px solid var(--day-line); background: transparent; color: inherit; cursor: pointer; }
+#sacred h3 { font-size: 1em; margin: 1.6rem 0 .2rem; color: var(--day-accent); text-align: center; }
+#sacred .prayer { display: grid; gap: .9rem; margin-top: .6rem; }
+#sacred .prayer p { margin: 0; }
+#sacred .sd-v { display: block; margin-bottom: .55em; }
+#sacred .sd-v:last-child { margin-bottom: 0; }
+#sacred .sd-intro, #sacred .sd-close { margin: .6rem 0 0; }
+#sacred .sd-close { margin-top: 1.6rem; }
 .mo-band { margin: 2.2rem .2rem .2rem; padding-top: 1.2rem; border-top: 2px solid var(--day-line); display: grid; gap: .5rem; }
 .mo-band h2 { font-size: 1.45em; margin: 0; }
 .mo-band p { margin: 0; }
@@ -558,6 +584,7 @@ body.has-return { padding-bottom: 6rem; }
 
 <div class="wrap">
   <header class="bar">
+    <button type="button" class="sacred-btn" id="nt-btn" aria-label="The Ner Tamid, the eternal flame"><svg viewBox="0 0 40 40" aria-hidden="true"><line x1="20" y1="1" x2="20" y2="9" stroke="#b08a3e" stroke-width="1.4"/><line x1="12" y1="18" x2="20" y2="9" stroke="#b08a3e" stroke-width="1"/><line x1="28" y1="18" x2="20" y2="9" stroke="#b08a3e" stroke-width="1"/><circle id="nt-glow" cx="20" cy="17" r="9" fill="#f4c25a" opacity=".5"/><path id="nt-flame" d="M20 9 C 23.5 13, 23.5 16.5, 20 19 C 16.5 16.5, 16.5 13, 20 9 Z" fill="#f2a52a"/><path d="M9 18 H31 L28.5 25 Q20 29 11.5 25 Z" fill="#c99a45" stroke="#8c6a2a" stroke-width=".8"/><path d="M16 29 Q20 31 24 29 L22 33 H18 Z" fill="#a87d34"/></svg></button>
     <div class="navbtns">
       <button class="back" id="back" type="button" hidden>&larr; Home</button>
       <button class="back home-btn" id="home-btn" type="button" hidden aria-label="Home">&#8962;<span class="hb-t"> Home</span></button>
@@ -568,7 +595,9 @@ body.has-return { padding-bottom: 6rem; }
       <button type="button" id="smaller" aria-label="Make text smaller">A&minus;</button>
       <button type="button" id="larger" aria-label="Make text larger">A+</button>
     </div>
+    <button type="button" class="sacred-btn" id="mz-btn" aria-label="The mezuzah, with the Shema"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-22 20 20)"><rect x="14.5" y="3" width="11" height="34" rx="3" fill="#c99a45" stroke="#8c6a2a" stroke-width=".9"/><rect x="16.5" y="6" width="7" height="28" rx="2" fill="#e8cf8f" opacity=".55"/><text x="20" y="23.5" text-anchor="middle" font-size="10" font-family="Frank Ruhl Libre, serif" font-weight="700" fill="#5e4518">ש</text></g></svg></button>
   </header>
+  <dialog id="sacred" aria-labelledby="sd-title"><div class="sd-top"><h2 id="sd-title"></h2><button type="button" class="sd-x" id="sd-x">Close</button></div><p class="small-day sd-intro" id="sd-intro"></p><div id="sd-body"></div><p class="small-day sd-close" id="sd-close"></p></dialog>
 
   <main id="view-home" class="view">
     <header class="hero">
@@ -4772,6 +4801,32 @@ show();
     if(shown) return; shown=true;
     if(matchMedia("(prefers-reduced-motion: reduce)").matches){ set("in"); btn.textContent="Breathe along"; } else play(); }
   window.addEventListener("hashchange",()=>setTimeout(check,50)); check();
+})();
+
+(function () {
+  const SD = {"mezuzah": {"title": "The Mezuzah", "intro": "On the doorpost of a Jewish home, a small scroll holds two passages of the Torah. Here they mark every doorway of this practice. As you pass a doorway, it is a custom to touch the mezuzah and bring your fingers to your lips, remembering the One within all.", "parts": [["Shema · Deuteronomy 6:4–9", ["שְׁמַע יִשְׂרָאֵל יְיָ אֱלֹהֵינוּ יְיָ אֶחָד", "וְאָהַבְתָּ אֵת יְיָ אֱלֹהֶיךָ בְּכָל־לְבָבְךָ וּבְכָל־נַפְשְׁךָ וּבְכָל־מְאֹדֶךָ", "וְהָיוּ הַדְּבָרִים הָאֵלֶּה אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם עַל־לְבָבֶךָ", "וְשִׁנַּנְתָּם לְבָנֶיךָ וְדִבַּרְתָּ בָּם בְּשִׁבְתְּךָ בְּבֵיתֶךָ וּבְלֶכְתְּךָ בַדֶּרֶךְ וּבְשָׁכְבְּךָ וּבְקוּמֶךָ", "וּקְשַׁרְתָּם לְאוֹת עַל־יָדֶךָ וְהָיוּ לְטֹטָפֹת בֵּין עֵינֶיךָ", "וּכְתַבְתָּם עַל־מְזוּזֹת בֵּיתֶךָ וּבִשְׁעָרֶיךָ"], ["Shema Yisrael, Adonai Eloheinu, Adonai Echad.", "Ve’ahavta et Adonai Elohecha bechol levavcha u’vechol nafshecha u’vechol me’odecha.", "Vehayu hadevarim ha’eleh asher anochi metzavcha hayom al levavecha.", "Veshinantam levanecha vedibarta bam, beshivtecha beveitecha uvlechtecha vaderech, uvshochbecha uvkumecha.", "Ukshartam le’ot al yadecha, vehayu letotafot bein einecha.", "Uchtavtam al mezuzot beitecha uvisharecha."], ["Hear, O Awakening Self: the Eternal is our Source; the Eternal is One.", "Let us love the Source of Life with all our heart, with all our soul, and with all our might.", "Let these words, which I offer you this day, rest upon your heart.", "Teach them to your children and speak of them, when you sit in your house and when you walk on the way, when you lie down and when you rise up.", "Bind them as a sign upon your hand, and let them be a crown of awareness between your eyes.", "Write them on the doorposts of your house and on your gates."]], ["Vehayah im shamoa · Deuteronomy 11:13–21", ["וְהָיָה אִם־שָׁמֹעַ תִּשְׁמְעוּ אֶל־מִצְוֹתַי אֲשֶׁר אָנֹכִי מְצַוֶּה אֶתְכֶם הַיּוֹם לְאַהֲבָה אֶת־יְיָ אֱלֹהֵיכֶם וּלְעָבְדוֹ בְּכָל־לְבַבְכֶם וּבְכָל־נַפְשְׁכֶם", "וְנָתַתִּי מְטַר־אַרְצְכֶם בְּעִתּוֹ יוֹרֶה וּמַלְקוֹשׁ וְאָסַפְתָּ דְגָנֶךָ וְתִירֹשְׁךָ וְיִצְהָרֶךָ", "וְנָתַתִּי עֵשֶׂב בְּשָׂדְךָ לִבְהֶמְתֶּךָ וְאָכַלְתָּ וְשָׂבָעְתָּ", "הִשָּׁמְרוּ לָכֶם פֶּן יִפְתֶּה לְבַבְכֶם וְסַרְתֶּם וַעֲבַדְתֶּם אֱלֹהִים אֲחֵרִים וְהִשְׁתַּחֲוִיתֶם לָהֶם", "וְחָרָה אַף־יְיָ בָּכֶם וְעָצַר אֶת־הַשָּׁמַיִם וְלֹא־יִהְיֶה מָטָר וְהָאֲדָמָה לֹא תִתֵּן אֶת־יְבוּלָהּ וַאֲבַדְתֶּם מְהֵרָה מֵעַל הָאָרֶץ הַטֹּבָה אֲשֶׁר יְיָ נֹתֵן לָכֶם", "וְשַׂמְתֶּם אֶת־דְּבָרַי אֵלֶּה עַל־לְבַבְכֶם וְעַל־נַפְשְׁכֶם וּקְשַׁרְתֶּם אֹתָם לְאוֹת עַל־יֶדְכֶם וְהָיוּ לְטוֹטָפֹת בֵּין עֵינֵיכֶם", "וְלִמַּדְתֶּם אֹתָם אֶת־בְּנֵיכֶם לְדַבֵּר בָּם בְּשִׁבְתְּךָ בְּבֵיתֶךָ וּבְלֶכְתְּךָ בַדֶּרֶךְ וּבְשָׁכְבְּךָ וּבְקוּמֶךָ", "וּכְתַבְתָּם עַל־מְזוּזוֹת בֵּיתֶךָ וּבִשְׁעָרֶיךָ", "לְמַעַן יִרְבּוּ יְמֵיכֶם וִימֵי בְנֵיכֶם עַל הָאֲדָמָה אֲשֶׁר נִשְׁבַּע יְיָ לַאֲבֹתֵיכֶם לָתֵת לָהֶם כִּימֵי הַשָּׁמַיִם עַל־הָאָרֶץ"], ["Vehayah im shamoa tishme’u el mitzvotai asher anochi metzaveh etchem hayom, le’ahavah et Adonai Eloheichem ul’ovdo bechol levavchem uvchol nafshechem.", "Venatati metar artzechem be’ito, yoreh umalkosh, ve’asafta deganecha vetiroshcha veyitzharecha.", "Venatati esev besadcha livhemtecha, ve’achalta vesava’ta.", "Hishamru lachem pen yifteh levavchem, vesartem va’avadtem elohim acherim vehishtachavitem lahem.", "Vecharah af Adonai bachem, ve’atzar et hashamayim velo yihyeh matar, veha’adamah lo titen et yevulah, va’avadtem meherah me’al ha’aretz hatovah asher Adonai noten lachem.", "Vesamtem et devarai eleh al levavchem ve’al nafshechem, ukshartem otam le’ot al yedchem, vehayu letotafot bein eineichem.", "Velimadtem otam et beneichem ledaber bam, beshivtecha beveitecha uvlechtecha vaderech, uvshochbecha uvkumecha.", "Uchtavtam al mezuzot beitecha uvisharecha.", "Lema’an yirbu yemeichem vimei veneichem al ha’adamah asher nishba Adonai la’avoteichem latet lahem, kimei hashamayim al ha’aretz."], ["And it shall be, if you listen, truly listen, to the sacred ways to which I call you this day, loving the Eternal, the Source of your Being, and serving with all your heart and all your soul,", "I will open the heavens to nourish your land in its season, with the early rains and the late rains, and you will gather your grain, your wine and your oil.", "I will bring forth grasses in your fields to nourish your animals, and you will eat and be nourished.", "Be watchful, lest your hearts be drawn into the fields of separation, and you turn to serve other powers, bowing before the parts as though they were the Whole.", "Then the fire of separation will arise, and the flow between heaven and earth will become constricted. The heavens will withhold their rains, the earth will no longer yield its fruits, and you will soon lose your place upon the good land the Eternal has given you.", "So place these words of mine upon your hearts and upon your souls. Bind them as a sign upon your hands, and let them be a crown of awareness between your eyes.", "Teach them to your children and speak of them, when you sit in your house and when you walk on the way, when you lie down and when you rise up.", "Write them on the doorposts of your house and on your gates,", "so that your days, and the days of your children, may be many upon the land the Eternal promised to your ancestors, for as long as the heavens are above the earth."]]], "close": "The English of the second passage is a gentle rendering: the rains and the yield of the land as the flow between heaven and earth, which our choices open or close."}, "nertamid": {"title": "The Ner Tamid", "intro": "Before the ark in every synagogue a light burns and is never put out: the ner tamid, the eternal flame. It recalls the lamp the priests tended in the Tent of Meeting, from evening until morning, always.", "parts": [["Exodus 27:20–21", ["וְאַתָּה תְּצַוֶּה אֶת־בְּנֵי יִשְׂרָאֵל וְיִקְחוּ אֵלֶיךָ שֶׁמֶן זַיִת זָךְ כָּתִית לַמָּאוֹר לְהַעֲלֹת נֵר תָּמִיד", "בְּאֹהֶל מוֹעֵד מִחוּץ לַפָּרֹכֶת אֲשֶׁר עַל־הָעֵדֻת יַעֲרֹךְ אֹתוֹ אַהֲרֹן וּבָנָיו מֵעֶרֶב עַד־בֹּקֶר לִפְנֵי יְיָ חֻקַּת עוֹלָם לְדֹרֹתָם מֵאֵת בְּנֵי יִשְׂרָאֵל"], ["Ve’atah tetzaveh et benei Yisrael veyikchu eilecha shemen zayit zach katit lama’or, leha’alot ner tamid.", "Be’ohel mo’ed michutz laparochet asher al ha’edut ya’aroch oto Aharon uvanav me’erev ad boker lifnei Adonai, chukat olam ledorotam me’et benei Yisrael."], ["Instruct the Awakening Self to bring you clear oil of pressed olives for the light, to raise up a lamp that burns always.", "In the Tent of Meeting, outside the curtain before the Testimony, Aaron and his sons shall tend it from evening until morning before the Eternal: a lasting practice for all generations of the Awakening Self."]], ["Leviticus 24:2–4", ["צַו אֶת־בְּנֵי יִשְׂרָאֵל וְיִקְחוּ אֵלֶיךָ שֶׁמֶן זַיִת זָךְ כָּתִית לַמָּאוֹר לְהַעֲלֹת נֵר תָּמִיד", "מִחוּץ לְפָרֹכֶת הָעֵדֻת בְּאֹהֶל מוֹעֵד יַעֲרֹךְ אֹתוֹ אַהֲרֹן מֵעֶרֶב עַד־בֹּקֶר לִפְנֵי יְיָ תָּמִיד חֻקַּת עוֹלָם לְדֹרֹתֵיכֶם", "עַל הַמְּנֹרָה הַטְּהֹרָה יַעֲרֹךְ אֶת־הַנֵּרוֹת לִפְנֵי יְיָ תָּמִיד"], ["Tzav et benei Yisrael veyikchu eilecha shemen zayit zach katit lama’or, leha’alot ner tamid.", "Michutz leparochet ha’edut be’ohel mo’ed ya’aroch oto Aharon me’erev ad boker lifnei Adonai tamid, chukat olam ledoroteichem.", "Al hamenorah hatehorah ya’aroch et hanerot lifnei Adonai tamid."], ["Instruct the Awakening Self to bring you clear oil of pressed olives for the light, to raise up a lamp that burns always.", "Outside the curtain of the Testimony, in the Tent of Meeting, Aaron shall tend it from evening until morning before the Eternal, always: a lasting practice for all your generations.", "Upon the pure menorah he shall set the lamps in order before the Eternal, always."]], ["The lamp within · Proverbs 20:27", ["נֵר יְיָ נִשְׁמַת אָדָם חֹפֵשׂ כָּל־חַדְרֵי־בָטֶן"], ["Ner Adonai nishmat adam, chofes kol chadrei vaten."], ["The soul of a person is the lamp of the Eternal, searching every inner chamber."]]], "close": "The flame in the sanctuary and the flame of the soul are one light. Tend it from evening until morning."}};
+  const dlg = document.getElementById("sacred");
+  function open(k) {
+    const d = SD[k]; document.getElementById("sd-title").textContent = d.title;
+    document.getElementById("sd-intro").textContent = d.intro; document.getElementById("sd-close").textContent = d.close;
+    const b = document.getElementById("sd-body"); b.textContent = "";
+    d.parts.forEach(([t, he, tr, en]) => {
+      const h = document.createElement("h3"); h.textContent = t; b.appendChild(h);
+      const pr = document.createElement("div"); pr.className = "prayer";
+      const blk = (cls, lines) => { const q = document.createElement("p"); q.className = cls; lines.forEach(t => { const sp = document.createElement("span"); sp.className = "sd-v"; sp.textContent = t; q.appendChild(sp); }); return q; };
+      const a = blk("he-script", he); a.lang = "he"; a.dir = "rtl";
+      const c = blk("tr-day", tr); const e = blk("en-day", en);
+      pr.append(a, c, e); b.appendChild(pr);
+    });
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    dlg.scrollTop = 0;
+  }
+  document.getElementById("mz-btn").addEventListener("click", () => open("mezuzah"));
+  document.getElementById("nt-btn").addEventListener("click", () => open("nertamid"));
+  document.getElementById("sd-x").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  const atHome = () => { const h = (location.hash || "#home").split("/")[0]; document.body.classList.toggle("at-home", h === "#home" || h === "#" || !views[h.slice(1)] && !document.querySelector("main.view:not([hidden]):not(#view-home)")); };
+  window.addEventListener("hashchange", () => setTimeout(atHome, 0)); atHome(); setTimeout(atHome, 300);
 })();
 </script>
 <!-- pwa:start -->
