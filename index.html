@@ -245,13 +245,13 @@ body:not(.at-home) .sacred-btn { display: none; }
 body.at-home header.bar { flex-wrap: nowrap; }
 body.at-home header.bar > .navbtns, body.at-home header.bar > span:empty { display: none; }
 body.at-home .size > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-dialog#sacred { width: min(40rem, calc(100% - 1.6rem)); max-height: 88vh; border: 1px solid var(--day-line); border-radius: 18px; background: var(--day-card); color: var(--day-ink); padding: 1.3rem 1.2rem 1.6rem; }
-body.night dialog#sacred { background: var(--night-card); color: var(--night-ink); border-color: var(--night-line); }
-dialog#sacred::backdrop { background: rgba(10, 14, 24, .55); }
-#sacred .sd-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .4rem; }
-#sacred h2 { margin: 0; }
+dialog#sacred, dialog#install { width: min(40rem, calc(100% - 1.6rem)); max-height: 88vh; border: 1px solid var(--day-line); border-radius: 18px; background: var(--day-card); color: var(--day-ink); padding: 1.3rem 1.2rem 1.6rem; }
+body.night dialog#sacred, body.night dialog#install { background: var(--night-card); color: var(--night-ink); border-color: var(--night-line); }
+dialog#sacred::backdrop, dialog#install::backdrop { background: rgba(10, 14, 24, .55); }
+#sacred .sd-top, #install .sd-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .4rem; }
+#sacred h2, #install h2 { margin: 0; }
 #sacred .sd-sub { display: block; font-size: .62em; font-weight: 400; margin-top: .25rem; color: var(--day-accent); }
-#sacred .sd-x { font: inherit; font-size: .95em; padding: .45rem .9rem; border-radius: 10px; border: 1px solid var(--day-line); background: transparent; color: inherit; cursor: pointer; }
+#sacred .sd-x, #install .sd-x { font: inherit; font-size: .95em; padding: .45rem .9rem; border-radius: 10px; border: 1px solid var(--day-line); background: transparent; color: inherit; cursor: pointer; }
 #sacred h3 { font-size: 1em; margin: 1.6rem 0 .2rem; color: var(--day-accent); text-align: center; }
 #sacred .prayer { display: grid; gap: .9rem; margin-top: .6rem; }
 #sacred .prayer p { margin: 0; }
@@ -261,6 +261,15 @@ dialog#sacred::backdrop { background: rgba(10, 14, 24, .55); }
 #sacred .sd-intro, #sacred .sd-close { margin: .6rem 0 0; }
 #sacred .sd-close { margin-top: 1.6rem; }
 #sacred .en-day.sd-close { text-align: center; margin-top: 2rem; }
+
+#install .in-lead { margin: .6rem 0 1rem; }
+#install details { border: 1px solid var(--day-line); border-radius: 12px; padding: .8rem 1rem; margin-top: .8rem; }
+body.night #install details { border-color: var(--night-line); }
+#install summary { font-weight: 600; cursor: pointer; font-size: 1.05em; }
+#install ol { margin: .8rem 0 0; padding-left: 1.4rem; display: grid; gap: .6rem; }
+#install .in-now, #install .in-go { display: block; text-align: center; font: inherit; font-weight: 600; font-size: 1.05em; padding: .8rem 1rem; margin: .4rem 0 .6rem; border-radius: 12px; border: 2px solid var(--day-accent); background: transparent; color: var(--day-accent); cursor: pointer; text-decoration: none; }
+#install .in-note { margin: 1.2rem 0 0; font-size: .92em; opacity: .85; }
+.about .install-open { justify-self: start; font: inherit; font-weight: 600; padding: .7rem 1.1rem; border-radius: 12px; border: 2px solid var(--day-accent); background: transparent; color: var(--day-accent); cursor: pointer; margin: .3rem 0; }
 .mo-band { margin: 2.2rem .2rem .2rem; padding-top: 1.2rem; border-top: 2px solid var(--day-line); display: grid; gap: .5rem; }
 .mo-band h2 { font-size: 1.45em; margin: 0; }
 .mo-band p { margin: 0; }
@@ -606,6 +615,7 @@ body.has-return { padding-bottom: 6rem; }
     </div>
     <button type="button" class="sacred-btn" id="mz-btn" aria-label="The mezuzah, with the Shema"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-22 20 20)"><rect x="14.5" y="3" width="11" height="34" rx="3" fill="#c99a45" stroke="#8c6a2a" stroke-width=".9"/><rect x="16.5" y="6" width="7" height="28" rx="2" fill="#e8cf8f" opacity=".55"/><text x="20" y="23.5" text-anchor="middle" font-size="10" font-family="Frank Ruhl Libre, serif" font-weight="700" fill="#5e4518">ש</text></g></svg></button>
   </header>
+  <dialog id="install" aria-labelledby="in-title"><div class="sd-top"><h2 id="in-title">Keep it on your device</h2><button type="button" class="sd-x" id="in-x">Close</button></div><div id="in-body"></div></dialog>
   <dialog id="sacred" aria-labelledby="sd-title"><div class="sd-top"><h2 id="sd-title"></h2><button type="button" class="sd-x" id="sd-x">Close</button></div><p class="small-day sd-intro" id="sd-intro"></p><div id="sd-body"></div><p class="small-day sd-close" id="sd-close"></p></dialog>
 
   <main id="view-home" class="view">
@@ -663,6 +673,8 @@ body.has-return { padding-bottom: 6rem; }
       <h2 id="about-title">About this offering</h2>
       <p>Numbering Our Days is a free offering by Meyer ben Leah. There is nothing to sign up for and nothing to buy, and everyone is welcome, whatever their background. The practices are drawn from Holo-Judaic Practice, and the songs, images, and videos are original works: contemporary expressions rooted in the Judaic tradition, carrying its psalms, blessings, and prayers into new song and image. New practices, songs, and guidance are added as they are made.</p>
       <p>Meyer ben Leah is a contemplative and lived inquiry artist, a transpersonal psychologist, and a Kohen, of the priestly lineage. He holds a doctorate in transpersonal psychology and doctoral certification in spiritual guidance, completed a supervised clinical internship guiding individuals and groups, published seminal research on the experience of Divine guidance across cultures and traditions, and developed Holo-Judaic Practice, the practice at the heart of Numbering Our Days, for personal and collective healing, growth, resiliency building and transformation in a form that could speak across the full spectrum of observant and secular Judaic experience.</p>
+      <button type="button" class="install-open" id="install-open">Keep Numbering Our Days on your device &rarr;</button>
+      <p>Numbering Our Days may be freely shared, copied, and hosted again by anyone, now and in the years to come, with credit to Meyer ben Leah. It is a gift, and it may not be sold. (Creative Commons BY-NC 4.0)</p>
     </section>
 
     <section class="dedication" aria-label="Dedication">
@@ -4843,6 +4855,61 @@ show();
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   const atHome = () => { const h = (location.hash || "#home").split("/")[0]; document.body.classList.toggle("at-home", h === "#home" || h === "#" || !views[h.slice(1)] && !document.querySelector("main.view:not([hidden]):not(#view-home)")); };
   window.addEventListener("hashchange", () => setTimeout(atHome, 0)); atHome(); setTimeout(atHome, 300);
+})();
+
+(() => {
+  const SITE = "https://numberingourdays.github.io/";
+  const dlg = document.getElementById("install"), body = document.getElementById("in-body");
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
+  const ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  const dev = /iPhone|iPad|iPod/.test(ua) || touchMac ? "ios" : /Android/.test(ua) ? "android" : /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Edg|Firefox/.test(ua) ? "macsafari" : "computer";
+  const STEPS = {
+    ios: ["On an iPhone or iPad", [
+      "Open numberingourdays.github.io in Safari, the browser with the compass icon.",
+      "Tap the Share button: a square with an arrow pointing up. If you don’t see it, tap the ⋯ button first.",
+      "Scroll down and tap “Add to Home Screen.”",
+      "Tap “Add.” The Numbering Our Days icon now waits on your Home Screen."]],
+    android: ["On an Android phone or tablet", [
+      "Open numberingourdays.github.io in Chrome.",
+      "If an “Install” message appears, tap it. If not, tap the ⋮ menu at the top right.",
+      "Choose “Install app” or “Add to Home screen.”",
+      "Tap “Install.” The icon now waits with your other apps."]],
+    macsafari: ["On a Mac with Safari", [
+      "Open numberingourdays.github.io in Safari.",
+      "In the menu bar, choose File, then “Add to Dock.”",
+      "Click “Add.” The icon now waits in your Dock."]],
+    computer: ["On a computer with Chrome or Edge", [
+      "Open numberingourdays.github.io in Chrome or Edge.",
+      "Click the install icon at the right end of the address bar: a small screen with a downward arrow. If you don’t see it, open the browser menu and look for “Install.”",
+      "Click “Install.” The app opens in its own window, and you can find it with your other programs."]]
+  };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const block = (k, open) => { const d = el("details"); d.open = open; d.appendChild(el("summary", "", STEPS[k][0])); const ol = el("ol"); STEPS[k][1].forEach(t => ol.appendChild(el("li", "", t))); d.appendChild(ol); return d; };
+  const build = () => {
+    body.textContent = "";
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    if (standalone) {
+      body.appendChild(el("p", "en-day in-lead", "Numbering Our Days is already on this device. You are using it now."));
+      body.appendChild(el("p", "small-day", "To add it to another device, open numberingourdays.github.io there and follow the steps for that device."));
+    } else {
+      body.appendChild(el("p", "en-day in-lead", "You can keep Numbering Our Days on your phone, tablet, or computer like an app, with its own icon. It is free, needs no app store, and asks for nothing."));
+      if (location.hostname !== "numberingourdays.github.io") {
+        body.appendChild(el("p", "small-day", "First, open the app’s home at numberingourdays.github.io:"));
+        const a = el("a", "in-go", "Open the app’s home"); a.href = SITE; a.target = "_blank"; a.rel = "noopener"; body.appendChild(a);
+      } else if (deferred) {
+        const b = el("button", "in-now", "Install now"); b.type = "button";
+        b.addEventListener("click", async () => { deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; dlg.close(); });
+        body.appendChild(b);
+      }
+      body.appendChild(block(dev, true));
+      Object.keys(STEPS).filter(k => k !== dev).forEach(k => body.appendChild(block(k, false)));
+      body.appendChild(el("p", "small-day in-note", "Once it is installed, the practices open even without an internet connection. Songs and videos need a connection. On an iPhone or iPad, the installed app keeps its own settings, so choose your city and text size once more."));
+    }
+  };
+  document.getElementById("install-open").addEventListener("click", () => { build(); dlg.showModal(); });
+  document.getElementById("in-x").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 })();
 </script>
 <!-- pwa:start -->
