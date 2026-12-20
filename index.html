@@ -5256,7 +5256,7 @@ function makeHavdalah(mode) {
 })();
 
 (() => { const M = {"birthday":"ls-birthday","birthday-other":"ls-blessing","loss":"ls-loss","grief":"ls-grief","kaddish-year-door":"kaddish-year"};
-  const fix = () => { const m = (location.hash || "").match(/^#lifespan(?:\/([^/]+))?/); if (m) location.replace("#" + (M[m[1]] || "cycle-lifespan")); };
+  const fix = () => { const m = (location.hash || "").match(/^#lifespan(?:\/([^/]+))?(?:\/.*)?$/); if (m) location.replace("#" + (M[m[1]] || "cycle-lifespan")); };
   window.addEventListener("hashchange", fix); fix(); })();
 </script>
 <!-- pwa:start -->
