@@ -644,6 +644,13 @@ body:not(.at-home) #theme-btn { display: none; }
 .sc-msg { text-align: center; font-weight: 600; color: var(--day-accent); margin: 0; }
 body.dusk .sc-c.lit .sc-glow { opacity: .8; }
 body:not(.at-home) #sc-btn, #sc-btn[hidden] { display: none; }
+body:not(.at-home) header.bar > .lamps { display: none; }
+body.at-home header.bar { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+@media (max-width: 420px) { body.at-home header.bar { column-gap: .5rem; } body.at-home header.bar > .lamps { gap: .25rem; } body.at-home .sacred-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; } }
+body.at-home header.bar > .lamps { display: flex; gap: .5rem; justify-self: start; }
+body.at-home header.bar > .size { justify-self: center; }
+body.at-home header.bar > #mz-btn { justify-self: end; }
+
 @media (prefers-reduced-motion: no-preference) { #sc-btn .sc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: nt-flicker 2.4s ease-in-out infinite; } }
 /* A large play button above every song player, for easier tapping */
 .big-play { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 58px; font: inherit; font-weight: 700; font-size: 1.12em; border-radius: 14px; border: 2px solid var(--day-accent); background: var(--day-accent); color: #fff; cursor: pointer; margin: .5rem 0 .45rem; }
@@ -667,8 +674,10 @@ audio[controls] { min-height: 48px; }
 
 <div class="wrap">
   <header class="bar">
+    <span class="lamps">
     <button type="button" class="sacred-btn" id="nt-btn" aria-label="The Ner Tamid, the eternal flame"><svg viewBox="0 0 40 40" aria-hidden="true"><line x1="20" y1="1" x2="20" y2="9" stroke="#b08a3e" stroke-width="1.4"/><line x1="12" y1="18" x2="20" y2="9" stroke="#b08a3e" stroke-width="1"/><line x1="28" y1="18" x2="20" y2="9" stroke="#b08a3e" stroke-width="1"/><circle id="nt-glow" cx="20" cy="17" r="9" fill="#f4c25a" opacity=".5"/><path id="nt-flame" d="M20 9 C 23.5 13, 23.5 16.5, 20 19 C 16.5 16.5, 16.5 13, 20 9 Z" fill="#f2a52a"/><path d="M9 18 H31 L28.5 25 Q20 29 11.5 25 Z" fill="#c99a45" stroke="#8c6a2a" stroke-width=".8"/><path d="M16 29 Q20 31 24 29 L22 33 H18 Z" fill="#a87d34"/></svg></button>
     <button type="button" class="sacred-btn" id="sc-btn" aria-label="The Shabbat candles are burning" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="11" r="6" fill="#f4c25a" opacity=".45"/><circle cx="26" cy="11" r="6" fill="#f4c25a" opacity=".45"/><path class="sc-fl" d="M14 5 C16.5 8.5,16.5 11,14 13 C11.5 11,11.5 8.5,14 5Z" fill="#f2a52a"/><path class="sc-fl" d="M26 5 C28.5 8.5,28.5 11,26 13 C23.5 11,23.5 8.5,26 5Z" fill="#f2a52a"/><rect x="11.5" y="14" width="5" height="17" rx="1" fill="#F3EBD8" stroke="#b08a3e" stroke-width=".7"/><rect x="23.5" y="14" width="5" height="17" rx="1" fill="#F3EBD8" stroke="#b08a3e" stroke-width=".7"/><path d="M8 31 H32 L30 35 H10 Z" fill="#c99a45"/></svg></button>
+    </span>
     <div class="navbtns">
       <button class="back" id="back" type="button" hidden>&larr; Home</button>
       <button class="back home-btn" id="home-btn" type="button" hidden aria-label="Home">&#8962;<span class="hb-t"> Home</span></button>
