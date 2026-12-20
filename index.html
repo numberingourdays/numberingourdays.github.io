@@ -910,10 +910,11 @@ audio[controls] { min-height: 48px; }
     <ul class="list">
       <li><a class="item" href="#seventh"><span><span class="name">The Seventh Day</span><span class="sub">A song for the whole arc of Shabbat</span></span><span class="go">Open &rarr;</span></a></li>
       <li><a class="item" href="#erev"><span><span class="name">Entering &middot; Erev Shabbat</span><span class="sub">Preparing, candles, welcoming Shabbat, the meal</span></span><span class="go">Open &rarr;</span></a></li>
+      <li><a class="item" href="#friday-maariv"><span><span class="name">Friday evening &middot; Friday Night Maariv</span><span class="sub">Within Erev Shabbat, as Shabbat arrives</span></span><span class="go">Open &rarr;</span></a></li>
       <li><a class="item" href="#shabbat-shacharit"><span><span class="name">Morning &middot; Shabbat Shacharit</span><span class="sub">The morning service on Shabbat</span></span><span class="go">Open &rarr;</span></a></li>
       <li><a class="item" href="#musaf"><span><span class="name">Dwelling &middot; Musaf</span><span class="sub">The seven gates of Shabbat morning</span></span><span class="go">Open &rarr;</span></a></li>
       <li><a class="item" href="#shabbat-mincha"><span><span class="name">Afternoon &middot; Shabbat Mincha</span><span class="sub">A pause into pure Beingness</span></span><span class="go">Open &rarr;</span></a></li>
-      <li><a class="item" href="#shabbat-maariv"><span><span class="name">Evening &middot; Shabbat Maariv</span><span class="sub">Friday evening, and Saturday evening before Havdalah</span></span><span class="go">Open &rarr;</span></a></li>
+      <li><a class="item" href="#shabbat-maariv"><span><span class="name">Evening &middot; Saturday Night Maariv</span><span class="sub">As Shabbat withdraws, before Havdalah</span></span><span class="go">Open &rarr;</span></a></li>
       <li><a class="item" href="#havdalah"><span><span class="name">Leaving &middot; Havdalah</span><span class="sub">Carrying Shabbat into the week</span></span><span class="go">Open &rarr;</span></a></li>
     </ul>
 
@@ -3870,10 +3871,10 @@ function buildNow() {
   row("Momentary", "Each moment is a threshold", "One breath: Molich b’shalom · who leads me in peace through every threshold", "#thresholds/crossing");
   // Daily
   let daily = null;
-  if (isFriEve) daily = ["Shabbat Maariv, within Erev Shabbat", "#erev"];
+  if (isFriEve) daily = ["Friday Night Maariv, within Erev Shabbat", "#erev"];
   else if (isSat && (slot === "Waking" || slot === "Morning")) daily = ["Shabbat Shacharit" + (z && slot === "Waking" ? ", as the sun rises at " + fmt(z.sunrise) : ""), "#shabbat-shacharit"];
   else if (isSat && slot === "Afternoon") daily = ["Shabbat Mincha, a pause into pure Beingness", "#shabbat-mincha"];
-  else if (isSatNight && slot !== "Sleep") daily = ["Shabbat Maariv, before Havdalah", "#shabbat-maariv"];
+  else if (isSatNight && slot !== "Sleep") daily = ["Saturday Night Maariv, before Havdalah", "#shabbat-maariv"];
   else if (slot === "Waking") daily = ["Shacharit" + (z ? ", as the sun rises at " + fmt(z.sunrise) : ", setting the day as a vessel"), "#shacharit"];
   else if (slot === "Morning") daily = ["Shacharit, setting the day as a vessel", "#shacharit"];
   else if (slot === "Afternoon") daily = ["Mincha, a pause in the thick of the day" + (z ? " · until sunset, " + fmt(z.sunset) : ""), "#mincha"];
@@ -4194,7 +4195,7 @@ const shabbatGroups = [
   {t:"L’cha Dodi · Crossing the Threshold", parts:[["cue","→ Hands open at the heart, lifting as if welcoming a radiant guest."],["he","L’cha dodi likrat kallah."],["en","Beloved Presence, I turn toward the Bride of Light.\nI open myself to the threshold of Shabbat."]], seed:"Kol kallah or Shabbat · Voice of the Bride, Light of Shabbat."},
   {t:"The Six-Psalm Arc", note:"One word from each of the weekday psalms, gathered into a single mantra to complete the week. They are the psalm energies of the week’s six contemplations.", parts:[["cue","→ Take a slow breath. Feel the week falling behind you. Hands resting lightly over the heart."],["he","Neranenah — Chadash — Or — Shirah — Kadosh — Tov."],["en","Expression → Resonance → Radiance → Emergence → Holiness → Goodness."],["en","The cry opens\nthe resonance\nthat awakens\nthe light\nthat becomes the song\nthat reveals the holiness\nthat blossoms as goodness."]]},
   {t:"Shalom Aleichem · Welcoming the Presence", parts:[["cue","→ Sweep your hands gently outward over the table or room, clearing space for light."],["he","Shalom aleichem mal’achei ha-shareit."],["en","Peace to the subtle forces that accompany my return to the sacred.\nEnter this dwelling with blessing."]], seed:"Shekhinah shalom · Indwelling Presence, Peace."},
-  {t:"The Evening Service", id:"ret-maariv", parts:[["p","Then pray Maariv, the evening practice. On Shabbat it is the same as on every evening, held now in the light of the day of rest."],["link","Open Shabbat Maariv|#shabbat-maariv//erev~ret-maariv"],["p","A button will bring you back to this place, to continue with Kiddush and the meal."]]},
+  {t:"The Evening Service", id:"ret-maariv", parts:[["p","Then pray Maariv, the evening practice. On Shabbat it is the same as on every evening, held now in the light of the day of rest."],["link","Open Friday Night Maariv|#friday-maariv//erev~ret-maariv"],["p","A button will bring you back to this place, to continue with Kiddush and the meal."]]},
   {t:"Kiddush · Sanctifying Time", adapt:"Grape juice, water, or a single conscious breath can stand in for the wine.", parts:[["cue","→ Lift the cup; inhale its fragrance."],["he","Baruch Atah Adonai Eloheinu Melech ha’olam,\nborei pri ha-gafen.\nVay’varech Elohim et yom ha-shvi’i."],["en","This cup holds the pulse of joy.\nTime opens,\nand the seventh day blesses us."],["cue","→ Sip, and feel time shift."]], seed:"Zman Kadosh, lev Kadosh · Sacred Time, Sacred Heart."},
   {t:"Washing before the Meal", parts:[["cue","→ Water, or mime; slowly open the palms."],["he",NW],["en","I return to the threshold,\ncleansing the ways I touch the world.\nAction becomes prayer."]], seed:"Ma’aseh Kadosh · Holy Action."},
   {t:"HaMotzi · Receiving the Bread", parts:[["cue","→ Hands touching the challah; feel its warmth."],["he","Baruch atah Adonai Eloheinu Melech ha’olam,\nha-motzi lechem min ha’aretz."],["en","Blessed is the One\nwho brings nourishment from the earth\nand fills the manifest world\nwith hidden light."]], seed:"Or ba-lechem · Light in the bread."},
@@ -4289,7 +4290,8 @@ const sgf = id => serviceGroups.find(g => g.id === id);
 serviceGroups.push(
  {id:"shabbat-shacharit", kicker:"Shabbat · Morning", title:"Shabbat Shacharit", intro:sgf("shacharit").intro, phase:sgf("shacharit").phase, short:"On Shabbat the morning service is prayed as on every day, with the kippah and tallit. The tefillin and the supplication rest. Musaf follows.", items:sgf("shacharit").items.filter(it => !it.weekdayOnly)},
  {id:"shabbat-mincha", kicker:"Shabbat · Afternoon", title:"Shabbat Mincha", intro:sgf("mincha").introShabbat || sgf("mincha").intro, phase:sgf("mincha").phase, short:"The supplication rests on Shabbat.", items:sgf("mincha").items.filter(it => !it.weekdayOnly).concat([{t:"The Shabbat songs", parts:[["p","To carry this moment on, play the three Shabbat songs in a row: The Seventh Day, Blessed is the Name, and Being Beyond Becoming."],["playlist","shabbat"]]}])},
- {id:"shabbat-maariv", kicker:"Shabbat · Evening", title:"Shabbat Maariv", intro:sgf("maariv").intro, introShabbat:sgf("maariv").introShabbat, phase:sgf("maariv").phase, short:"Prayed on Friday evening, within Erev Shabbat, and again on Saturday evening as the light withdraws, before Havdalah.", items:sgf("maariv").items.filter(it => !it.weekdayOnly)}
+ {id:"friday-maariv", kicker:"Shabbat · Friday evening", title:"Friday Night Maariv", intro:"Welcome Shabbat into the evening prayer: let the week’s doing fall away, and rest in the eternal Presence as the day of rest begins.", phase:sgf("maariv").phase, short:"Prayed on Friday evening, within Erev Shabbat, as Shabbat arrives. Then return to Erev Shabbat for Kiddush and the meal.", items:sgf("maariv").items.filter(it => !it.weekdayOnly)},
+ {id:"shabbat-maariv", kicker:"Shabbat · Saturday evening", title:"Saturday Night Maariv", intro:sgf("maariv").introShabbat || sgf("maariv").intro, phase:sgf("maariv").phase, short:"Prayed on Saturday evening as the light of Shabbat withdraws, before Havdalah.", items:sgf("maariv").items.filter(it => !it.weekdayOnly)}
 );
 
 MONTHS.forEach(m => {
