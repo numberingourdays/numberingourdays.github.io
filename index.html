@@ -652,6 +652,20 @@ body.at-home header.bar > .size { justify-self: center; }
 body.at-home header.bar > #mz-btn { justify-self: end; }
 
 @media (prefers-reduced-motion: no-preference) { #sc-btn .sc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: nt-flicker 2.4s ease-in-out infinite; } }
+/* Virtual Havdalah candle */
+.hv-svg { width: min(70%, 240px); height: auto; overflow: visible; }
+.hv-c .hv-glow, .hv-c .hv-flame { opacity: 0; transition: opacity .8s ease; }
+.hv-c.lit .hv-glow { opacity: .6; } .hv-c.lit .hv-flame { opacity: 1; }
+.hv-c .hv-smoke { opacity: 0; }
+.hv-c.out .hv-smoke { animation: hv-smoke 3.5s ease-out forwards; }
+@keyframes hv-smoke { 0% { opacity: .7; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-40px); } }
+.hv-c .hv-candle { transition: transform 1.2s ease; transform-box: view-box; transform-origin: 80px 176px; }
+.hv-c.dip .hv-candle { transform: rotate(35deg); }
+.hv-svg:has(.hv-c.can) { cursor: pointer; }
+.hv-c:focus { outline: none; }
+.hv-flame { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) { .hv-c.lit .hv-flame { animation: nt-flicker 2.2s ease-in-out infinite; } .hv-c.lit .hv-glow { animation: nt-glow 2.2s ease-in-out infinite; } }
+body.dusk .hv-c.lit .hv-glow { opacity: .85; }
 /* A large play button above every song player, for easier tapping */
 .big-play { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 58px; font: inherit; font-weight: 700; font-size: 1.12em; border-radius: 14px; border: 2px solid var(--day-accent); background: var(--day-accent); color: #fff; cursor: pointer; margin: .5rem 0 .45rem; }
 .big-play:focus-visible { outline: 3px solid var(--day-ink); outline-offset: 2px; }
@@ -4242,9 +4256,9 @@ const shabbatGroups = [
   {t:"The Moment Between Worlds", parts:[["cue","→ Sit in stillness. Sense the Sabbath Presence softening around you."],["he","Bo’i Shekhinah shel Shabbat, bo’i neshamah yeteyrah"],["en","Stay, Sabbath Presence, stay, expanded soul of light.\nRest within me one more breath before returning to the beyond."]]},
   {t:"HaKos · The Cup of Overflowing Life", adapt:"Where wine, spices, or a flame are not possible, a glass of water, a remembered fragrance, a closed-eye image of light, or a single conscious breath can carry each step.", parts:[["he","Baruch atah Adonai, Eloheinu Melech ha’olam,\nborei pri ha-gafen."],["en","Blessed are You, Source of Life, Fountain of Being,\nwho flows through the vine of creation,\nand gives rise to the fruit of joy."],["cue","→ Raise the cup. Let the wine brim to the edge, a sign of abundance spilling into form."],["en","As the fruit of joy flows,\nso let the Presence flow\nfrom unity into the multiplicity of the world."]]},
   {t:"HaBesamim · The Fragrance of Return", parts:[["he","Baruch atah Adonai, Eloheinu Melech ha’olam,\nborei minei besamim."],["en","Blessed are You, Source of Life, Fountain of Being,\nwho awakens our senses with fragrant renewal."],["cue","→ Inhale deeply. Let the breath become a bridge between realms."],["en","The Sabbath soul ascends,\nand we breathe in her perfume:\na trace of the Infinite,\na whisper of delight carried into time."]]},
-  {t:"HaOr · The Flame of Distinction", parts:[["cue","→ Light the candle."],["he","Baruch atah Adonai, Eloheinu Melech ha’olam,\nborei me’orei ha-esh."],["en","Blessed are You, Source of Life, Fountain of Being,\nwho kindles the luminous threads of fire\nthat weave between darkness and light."],["cue","→ Gaze into the flame. Hold your hands near it and see how shadow and glow coexist upon your skin."],["en","Light meets shadow,\nform meets formlessness:\nhere begins the dance of differentiation."]]},
+  {t:"HaOr · The Flame of Distinction", id:"hv-or", parts:[["havdalah","light"],["cue","→ Light the candle, and say:"],["he","בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם\nבּוֹרֵא מְאוֹרֵי הָאֵשׁ"],["p","Baruch atah Adonai, Eloheinu Melech ha’olam,\nborei me’orei ha-esh."],["en","Blessed are You, Source of Life, Fountain of Being,\nwho kindles the luminous threads of fire\nthat weave between darkness and light."],["cue","→ Gaze into the flame. Hold your hands near it and see how shadow and glow coexist upon your skin."],["en","Light meets shadow,\nform meets formlessness:\nhere begins the dance of differentiation."]]},
   {t:"HaMavdil · The Blessing of Separation", note:"The Hebrew keeps the traditional line bein Yisrael la’amim. The English expresses its inner sense, the distinction between resting in being and the labor of becoming, in keeping with the open tent.", parts:[["he","Baruch atah Adonai, Eloheinu Melech ha’olam,\nhamavdil bein kodesh lechol,\nbein or lechoshech,\nbein Yisrael la’amim,\nbein yom hashvi’i lesheshet yemei hama’aseh."],["en","Blessed is the Source of Life, Fountain of Being,\nwho breathes distinction into creation:\nbetween the sacred and the ordinary,\nbetween light and shadow,\nbetween resting in beingness and the labor of becoming."],["cue","→ Raise the cup; recite the blessing; then touch your forehead between your eyes, and then your heart."],["en","May I see through sacred eyes.\nMay I act from a heart still luminous with rest."]]},
-  {t:"Kibui · Returning the Light", parts:[["cue","→ Drink some of the wine, then extinguish the flame."],["he","Hachazarat HaOr L’Mekoro"],["en","Returning the light to its origin."],["en","As the flame is extinguished,\nunity and multiplicity dance once more.\nThe world begins again,\nand the Sabbath remains:\nwithin."]]},
+  {t:"Kibui · Returning the Light", id:"hv-kibui", parts:[["cue","→ Drink some of the wine, then extinguish the flame."],["havdalah","out"],["he","Hachazarat HaOr L’Mekoro"],["en","Returning the light to its origin."],["en","As the flame is extinguished,\nunity and multiplicity dance once more.\nThe world begins again,\nand the Sabbath remains:\nwithin."]]},
   {t:"Niggun · Carrying the Presence", parts:[["he","L’cha Dodi, netzey hasadeh"],["en","Beloved, let us go out into the field,\nthat the Shechinah may walk with us\nthrough the work of the week."],["p","Carrying a question through the week? As Shabbat leaves, ask: what has come?"],["link","The weekly question, in Deep Inquiry|#deep-inquiry"]]}, {t:"The Shabbat songs", parts:[["p","To carry this moment on, play the three Shabbat songs in a row: The Seventh Day, Blessed is the Name, and Being Beyond Becoming."],["playlist","shabbat"]]}]}
 ];
 
@@ -4462,6 +4476,7 @@ function renderMoment(g) {
         c.appendChild(box); return;
       }
       if (kind === "candles") { c.appendChild(makeCandles()); return; }
+      if (kind === "havdalah") { c.appendChild(makeHavdalah(text)); return; }
       if (kind === "playlist") { const box = document.createElement("section"); box.className = "card-day playlist"; box.dataset.pl = text; c.appendChild(box); queueMicrotask(() => makePlaylist(box)); return; }
       if (kind === "audio") { const [src, ttl, art] = text.split("|"); const w = document.createElement("div"); w.className = "mo-audio"; const lab = document.createElement("p"); lab.className = "mo-audio-l"; lab.textContent = "\u266A Sacred Song \u00B7 Listen to " + ttl; const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = src; au.dataset.title = ttl; if (art) au.dataset.art = art; w.dataset.ttl = ttl; const pc = c.lastElementChild; if (pc && pc.matches("p.mo-cue")) w.appendChild(pc); w.append(lab, au); c.appendChild(w); return; }
       if (kind === "link") { const [lab, href0] = text.split("|"); const SFK = ["sun","mon","tue","wed","thu","fri","sat"]; const href = href0 === "#today-contemplation" ? "#" + (window.todayContemplationId || week[new Date().getDay()].id) : href0 === "#mitzvah-today" ? "#mitzvah/mz-" + todaySFK() : href0 === "#sefirot-today" ? "#sefirot/sf-" + SFK[week.findIndex(w => w.id === (window.todayContemplationId || week[new Date().getDay()].id))] : href0; const a = document.createElement("a"); a.className = "go-day"; a.href = href; a.textContent = lab + " →"; const lw = c.lastElementChild; if (lw && lw.matches("div.mo-audio") && (lab.includes(lw.dataset.ttl) || /^The words/.test(lab))) lw.appendChild(a); else c.appendChild(a); return; }
@@ -5153,6 +5168,53 @@ function makeCandles() {
   const upd = () => { b.hidden = candleState().st !== "shabbat"; };
   upd(); setInterval(upd, 60000);
 })();
+
+function havdalahState(now) {
+  now = now || new Date(); const pl = (typeof pickPlace === "function") ? pickPlace() : null;
+  const Z = d => { try { if (pl && pl[2] !== null) return zmanim(d, pl[2], pl[3]); } catch (e) {} const ss = new Date(d); ss.setHours(17, 30, 0, 0); return { sunset: ss, tzeit: new Date(+ss + 45*6e4), alot: new Date(+ss - 11*36e5) }; };
+  const wd = now.getDay(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+  const k = d => "nod-havdalah-" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  if (wd === 6) { const z = Z(day0); if (z && now >= z.tzeit) return { st: "window", key: k(day0) }; if (z) return { st: "before", tzeit: z.tzeit, today: true }; }
+  if (wd === 0) { const z = Z(day0); const sat = new Date(+day0 - 864e5); if (z && now < z.alot) return { st: "window", key: k(sat) }; }
+  const sat = new Date(day0); sat.setDate(sat.getDate() + ((6 - wd + 7) % 7 || 7)); const zs = Z(sat);
+  return { st: "before", tzeit: zs ? zs.tzeit : null };
+}
+function makeHavdalah(mode) {
+  const NS = "http://www.w3.org/2000/svg", w = document.createElement("div"); w.className = "sc-wrap";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 200 190"); svg.setAttribute("class", "hv-svg");
+  const strands = [["#E9D9A8", -7], ["#8FB3D9", 0], ["#E9D9A8", 7]];
+  let braid = ""; for (let y = 60; y < 150; y += 12) strands.forEach(([col, dx], j) => { braid += '<ellipse cx="' + (80 + dx + ((y / 12 + j) % 2 ? 2 : -2)) + '" cy="' + y + '" rx="6" ry="7.5" fill="' + col + '" stroke="#b8a36a" stroke-width=".6"/>'; });
+  svg.innerHTML = '<defs><radialGradient id="hvg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe7a8" stop-opacity=".95"/><stop offset="100%" stop-color="#f4c25a" stop-opacity="0"/></radialGradient></defs>' +
+    '<g class="hv-c" tabindex="0" role="button"><g class="hv-candle"><circle class="hv-glow" cx="80" cy="30" r="38" fill="url(#hvg)"/>' +
+    '<path class="hv-flame" d="M80 4 C95 22,96 36,80 50 C64 36,65 22,80 4Z" fill="#f2a52a"/><path class="hv-flame" d="M80 22 C87 31,87 40,80 48 C73 40,73 31,80 22Z" fill="#fff3c4"/>' +
+    '<g stroke="#3a2a14" stroke-width="2" stroke-linecap="round"><line x1="74" y1="48" x2="74" y2="56"/><line x1="80" y1="46" x2="80" y2="56"/><line x1="86" y1="48" x2="86" y2="56"/></g>' + braid + '</g>' +
+    '<path class="hv-smoke' + (mode === "out" ? '' : ' hv-sw') + '" d="' + (mode === "out" ? 'M153 62 C147 52,159 46,153 36 C147 28,157 22,153 14' : 'M80 44 C74 34,86 28,80 18 C74 10,84 6,80 0') + '" fill="none" stroke="#9aa3ad" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<path d="M139 67 H167 L163 86 Q153 92 143 86 Z" fill="#8c2d3a" opacity=".9"/><path d="M133 58 H173 L167 88 Q153 97 139 88 Z" fill="none" stroke="#C9A961" stroke-width="2.5"/><rect x="150" y="94" width="6" height="78" fill="#C9A961"/><ellipse cx="153" cy="176" rx="20" ry="5" fill="#C9A961"/>' +
+    '<rect x="66" y="150" width="28" height="10" rx="2" fill="#C9A961"/><ellipse cx="80" cy="176" rx="24" ry="5" fill="#8a6d2b"/><rect x="76" y="160" width="8" height="16" fill="#C9A961"/></g>';
+  const msg = document.createElement("p"); msg.className = "sc-msg"; msg.setAttribute("aria-live", "polite");
+  w.append(svg, msg);
+  const g = svg.querySelector(".hv-c");
+  const get = k => { try { return +(localStorage.getItem(k) || 0); } catch (e) { return 0; } };
+  const put = (k, v) => { try { localStorage.setItem(k, String(v)); } catch (e) {} };
+  const paint = () => {
+    const s = havdalahState(), v = s.st === "window" ? get(s.key) : 0;
+    g.classList.toggle("lit", v === 1); g.classList.toggle("dip", v === 2 && mode === "out"); g.classList.toggle("out", v === 2);
+    const canLight = s.st === "window" && v === 0 && mode === "light", canOut = s.st === "window" && v === 1 && mode === "out";
+    g.classList.toggle("can", canLight || canOut);
+    g.setAttribute("aria-label", canLight ? "Light the Havdalah candle" : canOut ? "Lower the flame into the cup" : "The Havdalah candle");
+    if (s.st !== "window") msg.textContent = "Havdalah " + (s.today ? "tonight" : "on Saturday night") + ", after nightfall" + (s.tzeit ? " at " + fmt(s.tzeit) : "") + ".";
+    else if (v === 0) msg.textContent = mode === "light" ? "Tap the candle to light it." : "Light the candle at HaOr first.";
+    else if (v === 1) msg.textContent = mode === "light" ? "The flame is burning. Gaze into it." : "Tap the candle to lower its flame into the cup.";
+    else msg.textContent = "The light has returned to its source. Shavua tov, a good week.";
+  };
+  const act = () => { const s = havdalahState(); if (s.st !== "window") return; const v = get(s.key);
+    if (mode === "light" && v === 0) put(s.key, 1); else if (mode === "out" && v === 1) put(s.key, 2); else return;
+    document.querySelectorAll(".hv-svg").forEach(x => x.dispatchEvent(new Event("hv-repaint"))); paint(); };
+  svg.addEventListener("hv-repaint", paint);
+  svg.addEventListener("click", act); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+  paint(); const t = setInterval(() => { if (!w.isConnected) clearInterval(t); else paint(); }, 30000);
+  return w;
+}
 </script>
 <!-- pwa:start -->
 <script>
