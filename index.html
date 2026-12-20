@@ -3880,6 +3880,7 @@ function buildNow() {
   else if (isSatNight) weekly = ["Shabbat has ended · Havdalah", "#havdalah"];
   else { const n = (5 - wd + 7) % 7; weekly = ["The " + ordinals[dayIdx] + " day · Shabbat begins " + (n === 1 ? "tomorrow" : "in " + n + " days") + ", Friday at sunset", "#cycle-weekly"]; }
   row("Weekly", "The week", weekly[0], weekly[1]);
+  if (isFriEve || isSat || (isSatNight && z && now < z.tzeit)) row("Weekly", "Songs for Shabbat", "The Shabbat playlist · the whole arc of Shabbat in song", "#lib-shabbat");
   // Generational
   window.todayContemplationId = d.id;
   { const t = torahToday(now);
