@@ -625,6 +625,11 @@ body:not(.at-home) #theme-btn { display: none; }
 #sacred .sd-open .tr-day { font-style: italic; margin: .2rem 0; }
 #sacred .sd-open .en-day { margin: .3rem 0; }
 #sacred .sd-open .sd-src { opacity: .75; margin: .3rem 0 0; }
+/* Songs inside a practice sit in their own framed box */
+.mo-audio { display: grid; gap: .4rem; padding: .9rem 1rem 1rem; margin: 1.3rem 0 1rem; border: 2px solid var(--day-accent); border-radius: 14px; background: #EAF0F8; }
+.mo-audio audio { width: 100%; }
+.mo-audio .mo-cue { margin: 0 0 .2rem; }
+.mo-audio .go-day { margin-top: .3rem; }
 /* A large play button above every song player, for easier tapping */
 .big-play { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 58px; font: inherit; font-weight: 700; font-size: 1.12em; border-radius: 14px; border: 2px solid var(--day-accent); background: var(--day-accent); color: #fff; cursor: pointer; margin: .5rem 0 .45rem; }
 .big-play:focus-visible { outline: 3px solid var(--day-ink); outline-offset: 2px; }
@@ -4430,8 +4435,8 @@ function renderMoment(g) {
         c.appendChild(box); return;
       }
       if (kind === "playlist") { const box = document.createElement("section"); box.className = "card-day playlist"; box.dataset.pl = text; c.appendChild(box); queueMicrotask(() => makePlaylist(box)); return; }
-      if (kind === "audio") { const [src, ttl, art] = text.split("|"); const w = document.createElement("div"); w.className = "mo-audio"; const lab = document.createElement("p"); lab.className = "mo-audio-l"; lab.textContent = "\u266A Sacred Song \u00B7 Listen to " + ttl; const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = src; au.dataset.title = ttl; if (art) au.dataset.art = art; w.append(lab, au); c.appendChild(w); return; }
-      if (kind === "link") { const [lab, href0] = text.split("|"); const SFK = ["sun","mon","tue","wed","thu","fri","sat"]; const href = href0 === "#today-contemplation" ? "#" + (window.todayContemplationId || week[new Date().getDay()].id) : href0 === "#mitzvah-today" ? "#mitzvah/mz-" + todaySFK() : href0 === "#sefirot-today" ? "#sefirot/sf-" + SFK[week.findIndex(w => w.id === (window.todayContemplationId || week[new Date().getDay()].id))] : href0; const a = document.createElement("a"); a.className = "go-day"; a.href = href; a.textContent = lab + " →"; c.appendChild(a); return; }
+      if (kind === "audio") { const [src, ttl, art] = text.split("|"); const w = document.createElement("div"); w.className = "mo-audio"; const lab = document.createElement("p"); lab.className = "mo-audio-l"; lab.textContent = "\u266A Sacred Song \u00B7 Listen to " + ttl; const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = src; au.dataset.title = ttl; if (art) au.dataset.art = art; w.dataset.ttl = ttl; const pc = c.lastElementChild; if (pc && pc.matches("p.mo-cue")) w.appendChild(pc); w.append(lab, au); c.appendChild(w); return; }
+      if (kind === "link") { const [lab, href0] = text.split("|"); const SFK = ["sun","mon","tue","wed","thu","fri","sat"]; const href = href0 === "#today-contemplation" ? "#" + (window.todayContemplationId || week[new Date().getDay()].id) : href0 === "#mitzvah-today" ? "#mitzvah/mz-" + todaySFK() : href0 === "#sefirot-today" ? "#sefirot/sf-" + SFK[week.findIndex(w => w.id === (window.todayContemplationId || week[new Date().getDay()].id))] : href0; const a = document.createElement("a"); a.className = "go-day"; a.href = href; a.textContent = lab + " →"; const lw = c.lastElementChild; if (lw && lw.matches("div.mo-audio") && (lab.includes(lw.dataset.ttl) || /^The words/.test(lab))) lw.appendChild(a); else c.appendChild(a); return; }
       p.className = kind === "he" ? "he-day" : kind === "en" ? "en-day" : kind === "cue" ? "mo-cue" : "";
       setLines(p, text); c.appendChild(p);
     }); };
