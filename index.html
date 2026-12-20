@@ -4001,6 +4001,10 @@ function buildNow() {
       else row("Yearly", "The next festival", nx[1] + (n <= 1 ? " · begins tonight at sunset" : " · in " + n + " days · begins at sunset on " + wdn), nx[2] || "#cycle-yearly");
     }
   }
+  // Yearly · the Tenth of Tevet: its songs, from the evening before through the fast
+  { const [tm, tn] = hmd(hd); if (tm === "Tevet" && tn === 10) {
+    row("Yearly", "The song of the fast · The Siege", "Holding the threshold, with everyone who stands within the siege", "#siege");
+    row("Yearly", "The general day of Kaddish · The Name of the Nameless", "For those whose day of death is unknown · answer Amen", "#nameless"); } }
   // Lifespan: the seven-day attunement
   { const LS = [["sun", "The First Day · Origins and Emergence", "Yehi Or · Let there be light"], ["mon", "The Second Day · Differentiation and Individuation", "Lech Lecha · Go forth toward your essential being"],
       ["tue", "The Third Day · Rooting and Development", "Ke’etz Shatul · Like a deeply rooted tree"], ["wed", "The Fourth Day · Orientation and Calling", "Ner Leragli Devarecha · Your Word is a lamp unto my feet"],
