@@ -630,6 +630,21 @@ body:not(.at-home) #theme-btn { display: none; }
 .mo-audio audio { width: 100%; }
 .mo-audio .mo-cue { margin: 0 0 .2rem; }
 .mo-audio .go-day { margin-top: .3rem; }
+/* Virtual Shabbat candles */
+.sc-wrap { display: grid; justify-items: center; gap: .5rem; margin: .4rem 0 1.2rem; }
+.sc-svg { width: min(78%, 280px); height: auto; overflow: visible; }
+.sc-c { cursor: default; }
+.sc-c.can { cursor: pointer; }
+.sc-c:focus { outline: none; } .sc-c:focus-visible .sc-wick { stroke: var(--day-accent); stroke-width: 4; }
+.sc-c .sc-glow, .sc-c .sc-flame { opacity: 0; transition: opacity .9s ease; }
+.sc-c.lit .sc-glow { opacity: .55; } .sc-c.lit .sc-flame { opacity: 1; }
+.sc-c.can:not(.lit) .sc-wick { stroke: var(--day-accent); }
+.sc-flame { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) { .sc-c.lit .sc-flame { animation: nt-flicker 2.6s ease-in-out infinite; } .sc-c.lit:nth-of-type(2) .sc-flame { animation-duration: 2.2s; } .sc-c.lit .sc-glow { animation: nt-glow 2.6s ease-in-out infinite; } }
+.sc-msg { text-align: center; font-weight: 600; color: var(--day-accent); margin: 0; }
+body.dusk .sc-c.lit .sc-glow { opacity: .8; }
+body:not(.at-home) #sc-btn, #sc-btn[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { #sc-btn .sc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: nt-flicker 2.4s ease-in-out infinite; } }
 /* A large play button above every song player, for easier tapping */
 .big-play { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 58px; font: inherit; font-weight: 700; font-size: 1.12em; border-radius: 14px; border: 2px solid var(--day-accent); background: var(--day-accent); color: #fff; cursor: pointer; margin: .5rem 0 .45rem; }
 .big-play:focus-visible { outline: 3px solid var(--day-ink); outline-offset: 2px; }
@@ -653,6 +668,7 @@ audio[controls] { min-height: 48px; }
 <div class="wrap">
   <header class="bar">
     <button type="button" class="sacred-btn" id="nt-btn" aria-label="The Ner Tamid, the eternal flame"><svg viewBox="0 0 40 40" aria-hidden="true"><line x1="20" y1="1" x2="20" y2="9" stroke="#b08a3e" stroke-width="1.4"/><line x1="12" y1="18" x2="20" y2="9" stroke="#b08a3e" stroke-width="1"/><line x1="28" y1="18" x2="20" y2="9" stroke="#b08a3e" stroke-width="1"/><circle id="nt-glow" cx="20" cy="17" r="9" fill="#f4c25a" opacity=".5"/><path id="nt-flame" d="M20 9 C 23.5 13, 23.5 16.5, 20 19 C 16.5 16.5, 16.5 13, 20 9 Z" fill="#f2a52a"/><path d="M9 18 H31 L28.5 25 Q20 29 11.5 25 Z" fill="#c99a45" stroke="#8c6a2a" stroke-width=".8"/><path d="M16 29 Q20 31 24 29 L22 33 H18 Z" fill="#a87d34"/></svg></button>
+    <button type="button" class="sacred-btn" id="sc-btn" aria-label="The Shabbat candles are burning" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="11" r="6" fill="#f4c25a" opacity=".45"/><circle cx="26" cy="11" r="6" fill="#f4c25a" opacity=".45"/><path class="sc-fl" d="M14 5 C16.5 8.5,16.5 11,14 13 C11.5 11,11.5 8.5,14 5Z" fill="#f2a52a"/><path class="sc-fl" d="M26 5 C28.5 8.5,28.5 11,26 13 C23.5 11,23.5 8.5,26 5Z" fill="#f2a52a"/><rect x="11.5" y="14" width="5" height="17" rx="1" fill="#F3EBD8" stroke="#b08a3e" stroke-width=".7"/><rect x="23.5" y="14" width="5" height="17" rx="1" fill="#F3EBD8" stroke="#b08a3e" stroke-width=".7"/><path d="M8 31 H32 L30 35 H10 Z" fill="#c99a45"/></svg></button>
     <div class="navbtns">
       <button class="back" id="back" type="button" hidden>&larr; Home</button>
       <button class="back home-btn" id="home-btn" type="button" hidden aria-label="Home">&#8962;<span class="hb-t"> Home</span></button>
@@ -4190,7 +4206,7 @@ const shabbatGroups = [
   {t:"Washing the Hands", parts:[["cue","→ Pour water over each hand, or mime slowly; feel interference fall away."],["he",NW],["en","Blessed is the Source\nwho calls me to lift these hands\nfrom the week’s striving\ninto the field of holiness."]], seed:"Tohar yadayim, tohar ha-lev · Purity of hands, purity of heart."},
   {t:"Setting the Table", parts:[["cue","→ Rest hands lightly on the table. Feel the home becoming a sanctuary."],["he","Eishet chayil mi yimtza."],["en","Strength, wisdom, and beauty\nare the foundations of this home.\nMay Presence fill every corner."]], seed:"Bayit or, makom Kadosh · House of Light, Sacred Space."},
   {t:"Tzedakah · The Sacred Circulation", id:"erev-tzedakah", kav:"Before the candles, open the hand. Set aside an act of giving, a coin in a box, a gift sent, an offer of help, and let the week’s receiving flow back into the whole.", parts:[["cue", "→ Recite before your act of giving:"], ["he", "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם,\nאֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו, וְצִוָּנוּ לָתֵת צְדָקָה."], ["p", "Baruch Atah Adonai Eloheinu Melech ha-olam,\nasher kid’shanu b’mitzvotav, v’tzivanu latet tzedakah."], ["en", "Blessed are You, Eternal One, Source of all Being,\nWhose ways bring holiness into our lives and call on us to do acts of loving-kindness." ], ["link", "The Tzedakah Box · give a coin before the candles|#pushka"]], seed:"What flows to me from the whole may flow through me back to the whole.", also:"The full Tzedakah practice, in the Cosmic cycle|#cosmic/cz-tzedakah"},
-  {t:"Lighting the Candles", note:"Candles are traditionally lit before sunset. On Fridays, the Right now card in Sacred Time shows the time for your place.", adapt:"Where a flame is not allowed or not possible, electric candles, or simply closing the eyes, can carry the practice. This is a contemplative adaptation, not a ruling of Jewish law.", parts:[["cue","→ Light the candles, circle your hands inward three times, drawing the light into the heart."],["he","Baruch atah Adonai Eloheinu Melech ha’olam,\nasher kid’shanu b’mitzvotav\nv’tzivanu l’hadlik ner shel Shabbat."],["en","I kindle these lights\nto awaken the Presence\nalready glowing within all things."]], seed:"Or Shabbat b’libi · Shabbat light in my heart."},
+  {t:"Lighting the Candles", id:"ret-candles", note:"Candles are traditionally lit before sunset, about 18 minutes before. The virtual candles can be lit from an hour before candle-lighting until sunset; through Shabbat they keep burning on their own until Havdalah.", adapt:"Where a flame is not allowed or not possible, electric candles, the virtual candles, or simply closing the eyes, can carry the practice. This is a contemplative adaptation, not a ruling of Jewish law.", parts:[["candles",""],["cue","→ Light the candles, circle your hands inward three times, drawing the light into the heart. Cover your eyes, and say:"],["he","בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם\nאֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו\nוְצִוָּנוּ לְהַדְלִיק נֵר שֶׁל שַׁבָּת"],["p","Baruch atah Adonai Eloheinu Melech ha’olam,\nasher kid’shanu b’mitzvotav\nv’tzivanu l’hadlik ner shel Shabbat."],["en","Blessed are You, Eternal One, Source of all Being,\nWhose ways bring holiness into our lives and call on us to light the Sabbath lights.\n\nI kindle these lights\nto awaken the Presence\nalready glowing within all things."],["cue","→ Uncover your eyes and look at the lights."]], seed:"Or Shabbat b’libi · Shabbat light in my heart."},
   {t:"Ana BeKoach · Gathering Strength for the Crossing", id:"ret-ana", note:"In many siddurim, Ana BeKoach is said here, at the start of Kabbalat Shabbat, just before L’cha Dodi. Its seven lines gather the seven days of the week, and it closes in a whisper with Baruch shem.", parts:[["he","אָנָּא בְּכֹחַ גְּדֻלַּת יְמִינְךָ תַּתִּיר צְרוּרָה"],["p","Ana be-koach gedulat yemincha tatir tzerurah."],["en","Now, through the power of vastness,\nthrough the channel of loving strength,\nloosen what is bound."],["he","בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד"],["p","Baruch shem kevod malchuto le-olam va’ed."],["en","Blessed is the Name,\nthe radiant glory of the manifesting field,\nthrough all worlds and beyond."],["audio","media/blessed-is-the-name.mp3|Blessed is the Name|media/blessed-is-the-name-sm.jpg"],["link","The words of Blessed is the Name|#anabekoach"]], seed:"Ana be-koach"},
   {t:"L’cha Dodi · Crossing the Threshold", parts:[["cue","→ Hands open at the heart, lifting as if welcoming a radiant guest."],["he","L’cha dodi likrat kallah."],["en","Beloved Presence, I turn toward the Bride of Light.\nI open myself to the threshold of Shabbat."]], seed:"Kol kallah or Shabbat · Voice of the Bride, Light of Shabbat."},
   {t:"The Six-Psalm Arc", note:"One word from each of the weekday psalms, gathered into a single mantra to complete the week. They are the psalm energies of the week’s six contemplations.", parts:[["cue","→ Take a slow breath. Feel the week falling behind you. Hands resting lightly over the heart."],["he","Neranenah — Chadash — Or — Shirah — Kadosh — Tov."],["en","Expression → Resonance → Radiance → Emergence → Holiness → Goodness."],["en","The cry opens\nthe resonance\nthat awakens\nthe light\nthat becomes the song\nthat reveals the holiness\nthat blossoms as goodness."]]},
@@ -4436,6 +4452,7 @@ function renderMoment(g) {
         if (t.shabbat && t.haft) { const b2 = document.createElement("a"); b2.className = "go-day"; b2.href = sefariaUrl(t.haft); b2.target = "_blank"; b2.rel = "noopener"; b2.textContent = "Open the Haftarah at Sefaria \u2197"; box.appendChild(b2); }
         c.appendChild(box); return;
       }
+      if (kind === "candles") { c.appendChild(makeCandles()); return; }
       if (kind === "playlist") { const box = document.createElement("section"); box.className = "card-day playlist"; box.dataset.pl = text; c.appendChild(box); queueMicrotask(() => makePlaylist(box)); return; }
       if (kind === "audio") { const [src, ttl, art] = text.split("|"); const w = document.createElement("div"); w.className = "mo-audio"; const lab = document.createElement("p"); lab.className = "mo-audio-l"; lab.textContent = "\u266A Sacred Song \u00B7 Listen to " + ttl; const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = src; au.dataset.title = ttl; if (art) au.dataset.art = art; w.dataset.ttl = ttl; const pc = c.lastElementChild; if (pc && pc.matches("p.mo-cue")) w.appendChild(pc); w.append(lab, au); c.appendChild(w); return; }
       if (kind === "link") { const [lab, href0] = text.split("|"); const SFK = ["sun","mon","tue","wed","thu","fri","sat"]; const href = href0 === "#today-contemplation" ? "#" + (window.todayContemplationId || week[new Date().getDay()].id) : href0 === "#mitzvah-today" ? "#mitzvah/mz-" + todaySFK() : href0 === "#sefirot-today" ? "#sefirot/sf-" + SFK[week.findIndex(w => w.id === (window.todayContemplationId || week[new Date().getDay()].id))] : href0; const a = document.createElement("a"); a.className = "go-day"; a.href = href; a.textContent = lab + " →"; const lw = c.lastElementChild; if (lw && lw.matches("div.mo-audio") && (lab.includes(lw.dataset.ttl) || /^The words/.test(lab))) lw.appendChild(a); else c.appendChild(a); return; }
@@ -5078,6 +5095,54 @@ show();
   const scan = r => { if (r.querySelectorAll) r.querySelectorAll("audio").forEach(add); };
   scan(document);
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeName === "AUDIO") add(n); else scan(n); }))).observe(document.body, {childList: true, subtree: true});
+})();
+
+function candleState(now) {
+  now = now || new Date(); const pl = (typeof pickPlace === "function") ? pickPlace() : null;
+  const Z = d => { try { if (pl && pl[2] !== null) return zmanim(d, pl[2], pl[3]); } catch (e) {} const ss = new Date(d); ss.setHours(17, 30, 0, 0); return { sunset: ss, tzeit: new Date(+ss + 45*6e4) }; };
+  const wd = now.getDay(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+  const key = day0.getFullYear() + "-" + (day0.getMonth() + 1) + "-" + day0.getDate();
+  if (wd === 5) { const z = Z(day0); if (z) { const cand = new Date(+z.sunset - 18*6e4);
+      if (now >= z.sunset) { const sat = new Date(+day0 + 864e5), zs = Z(sat); return { st: "shabbat", end: zs ? zs.tzeit : null }; }
+      if (now >= new Date(+cand - 60*6e4)) return { st: "window", cand, sunset: z.sunset, key };
+      return { st: "before", cand, today: true }; } }
+  if (wd === 6) { const z = Z(day0); if (z && now < z.tzeit) return { st: "shabbat", end: z.tzeit }; }
+  const fri = new Date(day0); fri.setDate(fri.getDate() + ((5 - wd + 7) % 7 || 7)); const zf = Z(fri);
+  return { st: wd === 6 ? "ended" : "before", cand: zf ? new Date(+zf.sunset - 18*6e4) : null };
+}
+function makeCandles() {
+  const NS = "http://www.w3.org/2000/svg", w = document.createElement("div"); w.className = "sc-wrap";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 200 170"); svg.setAttribute("class", "sc-svg"); svg.setAttribute("role", "group"); svg.setAttribute("aria-label", "Two Shabbat candles");
+  svg.innerHTML = '<defs><radialGradient id="scg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe7a8" stop-opacity=".95"/><stop offset="100%" stop-color="#f4c25a" stop-opacity="0"/></radialGradient></defs>' +
+    [60, 140].map((x, i) => '<g class="sc-c" data-i="' + i + '" tabindex="0" role="button" aria-label="Candle ' + (i + 1) + '"><circle class="sc-glow" cx="' + x + '" cy="34" r="30" fill="url(#scg)"/><path class="sc-flame" d="M' + x + ' 16 C' + (x + 9) + ' 28,' + (x + 9) + ' 38,' + x + ' 46 C' + (x - 9) + ' 38,' + (x - 9) + ' 28,' + x + ' 16Z" fill="#f2a52a"/><path class="sc-flame" d="M' + x + ' 30 C' + (x + 4) + ' 36,' + (x + 4) + ' 41,' + x + ' 45 C' + (x - 4) + ' 41,' + (x - 4) + ' 36,' + x + ' 30Z" fill="#fff3c4"/><line class="sc-wick" x1="' + x + '" y1="44" x2="' + x + '" y2="52" stroke="#3a2a14" stroke-width="2.2" stroke-linecap="round"/><rect x="' + (x - 13) + '" y="52" width="26" height="88" rx="3" fill="#F7F1E3" stroke="#C9A961" stroke-width="1.5"/><path d="M' + (x - 26) + ' 140 H' + (x + 26) + ' L' + (x + 20) + ' 152 H' + (x - 20) + ' Z" fill="#C9A961" stroke="#8a6d2b" stroke-width="1"/><rect x="' + (x - 30) + '" y="152" width="60" height="7" rx="3" fill="#8a6d2b"/></g>').join("");
+  const msg = document.createElement("p"); msg.className = "sc-msg"; msg.setAttribute("aria-live", "polite");
+  w.append(svg, msg);
+  const cs = [...svg.querySelectorAll(".sc-c")];
+  const get = k => { try { return +(localStorage.getItem("nod-candles-" + k) || 0); } catch (e) { return 0; } };
+  const put = (k, v) => { try { localStorage.setItem("nod-candles-" + k, String(v)); } catch (e) {} };
+  const paint = () => {
+    const s = candleState();
+    if (s.st === "window") {
+      const n = get(s.key); cs.forEach((c, i) => { c.classList.toggle("lit", (n >> i) & 1); c.classList.toggle("can", !((n >> i) & 1)); });
+      msg.textContent = n === 3 ? "The Shabbat lights are burning. Draw the light in, cover your eyes, and say the blessing." : "Candle-lighting today at " + fmt(s.cand) + " · tap each candle to light it";
+    } else if (s.st === "shabbat") {
+      cs.forEach(c => { c.classList.add("lit"); c.classList.remove("can"); });
+      msg.textContent = "Shabbat Shalom · the lights are burning" + (s.end ? " until Havdalah, " + fmt(s.end) : " until Havdalah");
+    } else {
+      cs.forEach(c => c.classList.remove("lit", "can"));
+      msg.textContent = s.st === "ended" ? "Shabbat has ended. The candles rest until Friday" + (s.cand ? ", when candle-lighting is at " + fmt(s.cand) : "") + "." : "Candle-lighting " + (s.today ? "today" : "this Friday") + (s.cand ? " at " + fmt(s.cand) : " before sunset") + ". The candles can be lit from an hour before.";
+    }
+  };
+  const light = c => { const s = candleState(); if (s.st !== "window") return; const i = +c.dataset.i; put(s.key, get(s.key) | (1 << i)); paint(); };
+  cs.forEach(c => { c.addEventListener("click", () => light(c)); c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); light(c); } }); });
+  paint(); const t = setInterval(() => { if (!w.isConnected) clearInterval(t); else paint(); }, 30000);
+  return w;
+}
+(() => {
+  const b = document.getElementById("sc-btn"); if (!b) return;
+  b.addEventListener("click", () => { location.hash = "#erev/ret-candles"; });
+  const upd = () => { b.hidden = candleState().st !== "shabbat"; };
+  upd(); setInterval(upd, 60000);
 })();
 </script>
 <!-- pwa:start -->
