@@ -625,6 +625,12 @@ body:not(.at-home) #theme-btn { display: none; }
 #sacred .sd-open .tr-day { font-style: italic; margin: .2rem 0; }
 #sacred .sd-open .en-day { margin: .3rem 0; }
 #sacred .sd-open .sd-src { opacity: .75; margin: .3rem 0 0; }
+/* A large play button above every song player, for easier tapping */
+.big-play { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 58px; font: inherit; font-weight: 700; font-size: 1.12em; border-radius: 14px; border: 2px solid var(--day-accent); background: var(--day-accent); color: #fff; cursor: pointer; margin: .5rem 0 .45rem; }
+.big-play:focus-visible { outline: 3px solid var(--day-ink); outline-offset: 2px; }
+.big-play .bp-i { font-size: 1.15em; line-height: 1; }
+body.dusk .big-play { color: #121A2B; }
+audio[controls] { min-height: 48px; }
 </style>
 <!-- pwa:start -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -5049,6 +5055,22 @@ show();
   document.getElementById("install-open").addEventListener("click", () => { build(); dlg.showModal(); });
   document.getElementById("in-x").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+})();
+
+(() => {
+  const add = au => {
+    if (au.dataset.bp || !au.controls || au.closest(".player-day, .player, .playlist")) return;
+    au.dataset.bp = "1";
+    const b = document.createElement("button"); b.type = "button"; b.className = "big-play";
+    const set = () => { const p = au.paused; b.innerHTML = '<span class="bp-i" aria-hidden="true">' + (p ? "\u25B6" : "\u275A\u275A") + "</span> " + (p ? "Play" : "Pause"); b.setAttribute("aria-label", (p ? "Play " : "Pause ") + (au.dataset.title || "the song")); };
+    set();
+    b.addEventListener("click", () => { if (au.paused) { const r = au.play(); if (r && r.catch) r.catch(() => {}); } else au.pause(); });
+    ["play", "pause", "ended"].forEach(ev => au.addEventListener(ev, set));
+    au.before(b);
+  };
+  const scan = r => { if (r.querySelectorAll) r.querySelectorAll("audio").forEach(add); };
+  scan(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeName === "AUDIO") add(n); else scan(n); }))).observe(document.body, {childList: true, subtree: true});
 })();
 </script>
 <!-- pwa:start -->
