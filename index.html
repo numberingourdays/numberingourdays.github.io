@@ -4154,7 +4154,7 @@ function buildNow() {
       ["tue", "The Third Day · Rooting and Development", "Ke’etz Shatul · Like a deeply rooted tree"], ["wed", "The Fourth Day · Orientation and Calling", "Ner Leragli Devarecha · Your Word is a lamp unto my feet"],
       ["thu", "The Fifth Day · Creativity and Generativity", "Peru U’revu · Be fruitful and multiply"], ["fri", "The Sixth Day · Maturation and Wisdom", "Levav Chochmah · Heart of Wisdom"],
       ["sat", "Shabbat · Integration and Return", "Shuvi Nafshi Limnuchayichi · Return, my soul, to your rest"]][dayIdx];
-    row("Lifespan", (afterSunset ? "Tonight’s" : "Today’s") + " attunement · " + LS[1], LS[2], "#lifespan-week/ls-" + LS[0]); }
+    row("Lifespan", (afterSunset ? "Tonight’s" : "Today’s") + " attunement · " + LS[1], LS[2], "#lifespan-week/ls-" + LS[0]); row("Lifespan", "Or the whole Lifespan Cycle", "Deep Inquiry, Threshold Practices, Loss, Mourning and Remembrance, and Life Season Practice", "#cycle-lifespan"); }
   {
     const hr = now.getHours(), dusk = z ? z.sunset : null;
     const beforeDusk = dusk ? now < dusk : hr < 18;
