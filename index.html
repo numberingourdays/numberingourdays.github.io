@@ -654,6 +654,8 @@ body.at-home header.bar > #mz-btn { justify-self: end; }
 @media (prefers-reduced-motion: no-preference) { #sc-btn .sc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: nt-flicker 2.4s ease-in-out infinite; } }
 
 /* Memorial candles: yahrzeit and shiva */
+.mm-bless { margin: .2rem 0 .6rem; }
+.mm-wrap .mm-bless > * { margin: .9rem 0 !important; }
 .mm-wrap { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; margin: 1rem 0; }
 .mm-lit { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
 .mm-fig { display: flex; flex-direction: column; align-items: center; gap: .35rem; margin: 0; max-width: 260px; text-align: center; }
@@ -5333,7 +5335,7 @@ function makeMemorial(kind) {
     const top = 184 - (8 + 72 * Math.max(0, 1 - frac));
     return '<svg class="mm-svg" viewBox="0 40 120 152" aria-hidden="true"><defs><radialGradient id="mmg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe7a8" stop-opacity=".95"/><stop offset="100%" stop-color="#f4c25a" stop-opacity="0"/></radialGradient></defs>' +
       '<circle class="mm-glow" cx="60" cy="' + (top - 22) + '" r="34" fill="url(#mmg)" opacity=".6"/>' +
-      '<rect x="25" y="' + top + '" width="70" height="' + (184 - top) + '" fill="#F7F1E3"/>' +
+      '<rect x="25" y="' + top + '" width="70" height="' + (184 - top) + '" fill="#F1E6CC"/>' +
       '<line x1="60" y1="' + (top - 8) + '" x2="60" y2="' + top + '" stroke="#3a2a14" stroke-width="2.2" stroke-linecap="round"/>' +
       '<path class="mm-flame" d="M60 ' + (top - 42) + ' C69 ' + (top - 28) + ',69 ' + (top - 16) + ',60 ' + (top - 7) + ' C51 ' + (top - 16) + ',51 ' + (top - 28) + ',60 ' + (top - 42) + 'Z" fill="#f2a52a"/>' +
       '<path class="mm-flame" d="M60 ' + (top - 26) + ' C64 ' + (top - 19) + ',64 ' + (top - 13) + ',60 ' + (top - 8) + ' C56 ' + (top - 13) + ',56 ' + (top - 19) + ',60 ' + (top - 26) + 'Z" fill="#fff3c4"/>' +
@@ -5345,9 +5347,10 @@ function makeMemorial(kind) {
     if (candleState().st === "shabbat") { paint(); return; }
     const a = getA("nod-memorial-lit", "[]").filter(x => x && Date.now() < x.s + (x.k === "shiva" ? 7 : 1) * 864e5);
     a.push({ n: name, k: kind, s: Date.now() }); putA("nod-memorial-lit", a);
-    msg.textContent = ""; paint(); updYz(); try { buildNow(); } catch (e) {}
+    msg.textContent = ""; paint(); updYz(); try { buildNow(); } catch (e) {} requestAnimationFrame(() => { const f = litBox.lastElementChild; if (f) { f.scrollIntoView({ block: "start", behavior: "smooth" }); setTimeout(() => window.scrollBy({ top: -90, behavior: "smooth" }), 450); } });
   };
-  const paint = () => {
+  const paint = () => { paint0(); place(); };
+  const paint0 = () => {
     const lit = memorialLit().filter(x => x.k === kind);
     litBox.replaceChildren(...lit.map(x => {
       const f = el("figure", "mm-fig"); const frac = (Date.now() - x.s) / (+x.end - x.s);
@@ -5380,6 +5383,15 @@ function makeMemorial(kind) {
     go.addEventListener("click", doit); inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doit(); } });
     form.append(lab, inp, ck, go, el("p", "mm-note", kind === "shiva" ? "The shiva candle burns for seven days from the moment it is lit. The name is kept only on this device." : "The yahrzeit candle burns for a full day from the moment it is lit. Names are kept only on this device."));
   };
+  let bless = null;
+  queueMicrotask(() => {
+    const first = w.nextElementSibling;
+    if (!first || !/As the flame catches/.test(first.textContent)) return;
+    bless = document.createElement("div"); bless.className = "mm-bless";
+    let n = first; for (let i = 0; i < 6 && n; i++) { const nx = n.nextElementSibling; bless.appendChild(n); n = nx; }
+    place();
+  });
+  const place = () => { if (!bless) return; if (litBox.children.length) litBox.after(bless); else form.after(bless); };
   paint(); const t = setInterval(() => { if (!w.isConnected) clearInterval(t); else { const a = document.activeElement; if (!(a && w.contains(a) && a.tagName === "INPUT")) paint(); } }, 60000);
   return w;
 }
