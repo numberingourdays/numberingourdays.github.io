@@ -869,6 +869,21 @@ audio[controls] { min-height: 48px; }
       <p class="en-day">Begin wherever you are drawn, or wherever life places you today. The others will meet you in their own time.</p>
     </section>
 
+    <section class="card-day" id="begin-objects">
+      <p class="lw-tag">Sacred objects</p>
+      <h2>A few lights to tend</h2>
+      <p class="en-day">The practices are carried in memory and need no objects. Still, a few sacred objects live quietly in the app, for the moments when something to see and touch helps hold the attention. Some wait at the entrance; others appear only in their time.</p>
+    <ul class="list">
+      <li><a class="item" href="#" data-sacred="nt-btn"><span><span class="name">The Ner Tamid &middot; the Eternal Light</span><span class="sub">At the top left of the home page. Touch it to open its teaching; it glows brighter through the night</span></span><span class="go">Open &rarr;</span></a></li>
+      <li><a class="item" href="#" data-sacred="mz-btn"><span><span class="name">The Mezuzah</span><span class="sub">At the top right of the home page. Touch it at the threshold to open the Shema</span></span><span class="go">Open &rarr;</span></a></li>
+      <li><a class="item" href="#erev/ret-candles"><span><span class="name">The Shabbat candles</span><span class="sub">On Friday, from an hour before candle-lighting. While Shabbat lasts, they burn beside the Ner Tamid</span></span><span class="go">Open &rarr;</span></a></li>
+      <li><a class="item" href="#havdalah/hv-or"><span><span class="name">The Havdalah candle</span><span class="sub">On Saturday night, to light at HaOr and return to the cup at the close</span></span><span class="go">Open &rarr;</span></a></li>
+      <li><a class="item" href="#pushka"><span><span class="name">The Tzedakah Box</span><span class="sub">A coin of tzedakah at any time, resting on Shabbat</span></span><span class="go">Open &rarr;</span></a></li>
+      <li><a class="item" href="#ls-yahrzeit/yahrzeit"><span><span class="name">The yahrzeit candle</span><span class="sub">On the anniversary of a death. Names can be remembered for the years to come</span></span><span class="go">Open &rarr;</span></a></li>
+      <li><a class="item" href="#ls-loss/loss"><span><span class="name">The shiva candle</span><span class="sub">For the seven days of mourning after a burial</span></span><span class="go">Open &rarr;</span></a></li>
+    </ul>
+    </section>
+
     <section class="card-day" id="begin-words">
       <p class="lw-tag">How the words are translated</p>
       <h2>Names that open inward</h2>
@@ -5301,6 +5316,8 @@ function makeCandles() {
 })();
 
 
+
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[data-sacred]"); if (!a) return; e.preventDefault(); const b = document.getElementById(a.dataset.sacred); if (b) b.click(); });
 function memorialLit(now) {
   now = +(now || new Date()); let a = [];
   try { a = JSON.parse(localStorage.getItem("nod-memorial-lit") || "[]"); } catch (e) {}
