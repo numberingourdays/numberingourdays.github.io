@@ -4246,13 +4246,19 @@ function buildNow() {
   // Yearly: when no festival is near, count the days to the next one
   if (!list.querySelector('.now-group[data-c="Yearly"]')) {
     const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (afterSunset ? 1 : 0));
-    const nx = TORAH.H.find(([ds]) => new Date(ds + "T12:00:00") >= t0);
+    const FLEN = {"Pesach": 8, "Shavuot": 2};
+    const cur = TORAH.H.find(([ds, nm, , kind]) => { if (kind === "dawn") return false; const k = Math.round((t0 - new Date(ds + "T00:00:00")) / 864e5); return k >= 0 && k < (FLEN[nm] || 1); });
+    const nx = cur ? null : TORAH.H.find(([ds]) => new Date(ds + "T12:00:00") >= t0);
+    if (cur) {
+      const k = Math.round((t0 - new Date(cur[0] + "T00:00:00")) / 864e5), len = FLEN[cur[1]] || 1;
+      row("Yearly", afterSunset ? "Tonight" : "Today", cur[1] + (len > 1 ? " · day " + (k + 1) + " of " + len : "") + (k === 0 && afterSunset ? " · began at sunset" : ""), cur[2] || "#cycle-yearly");
+    }
     if (nx) {
-      const dt = new Date(nx[0] + "T12:00:00"), n = Math.round((dt - t0) / 864e5), eve = new Date(+dt - 864e5);
+      const dt = new Date(nx[0] + "T12:00:00"), n = Math.round((new Date(nx[0] + "T00:00:00") - t0) / 864e5), eve = new Date(+dt - 864e5);
       const wdn = eve.toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric"});
       const nd = Math.round((dt - new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12)) / 864e5);
       if (nx[3] === "dawn") row("Yearly", nd === 0 ? "Today" : "The next festival", nx[1] + (nd === 0 ? " · a fast from dawn until nightfall" : nd === 1 ? " · tomorrow, a fast from dawn until nightfall" : " · in " + nd + " days · a fast from dawn until nightfall on " + dt.toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric"})), nx[2] || "#cycle-yearly");
-      else row("Yearly", "The next festival", nx[1] + (n <= 1 ? " · begins tonight at sunset" : " · in " + n + " days · begins at sunset on " + wdn), nx[2] || "#cycle-yearly");
+      else row("Yearly", "The next festival", nx[1] + (n === 1 && !afterSunset ? " · begins tonight at sunset" : n === 1 ? " · begins tomorrow at sunset" : " · in " + n + " days · begins at sunset on " + wdn), nx[2] || "#cycle-yearly");
     }
   }
   // Yearly · the Tenth of Tevet: its songs, from the evening before through the fast
