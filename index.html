@@ -2982,10 +2982,9 @@ audio[controls] { min-height: 48px; }
     <section class="card-day pk-step" id="pk-give">
       <p class="lw-tag">2 · The coin</p>
       <h2>What are you giving?</h2>
-      <p class="small-day" style="margin-bottom:.7rem">Choose an amount, in your own currency, then tap the coin below. Or simply tap the coin: a coin is enough. The amount stays only on this device.</p>
+      <p class="small-day" style="margin-bottom:.7rem">Choose an amount, in your own currency, then tap the coin below. The box keeps the total until you let it flow into the world. It stays only on this device.</p>
       <div id="pk-amounts">
         <div class="pk-chips" role="radiogroup" aria-label="Amount">
-          <button type="button" role="radio" data-a="0" aria-checked="true">Just a coin</button>
           <button type="button" role="radio" data-a="1" aria-checked="false">1</button>
           <button type="button" role="radio" data-a="5" aria-checked="false">5</button>
           <button type="button" role="radio" data-a="10" aria-checked="false">10</button>
@@ -3031,7 +3030,7 @@ audio[controls] { min-height: 48px; }
       <p class="en-day" id="pk-due"></p>
       <p class="small-day" style="margin:.6rem 0 .4rem">When to empty it:</p>
       <div class="pk-chips" role="radiogroup" aria-label="When to empty" id="pk-rhythm">
-        <button type="button" role="radio" data-r="full" aria-checked="true">When it holds 18 coins</button>
+        <button type="button" role="radio" data-r="full" aria-checked="true">When it reaches 18 &middot; chai</button>
         <button type="button" role="radio" data-r="rc" aria-checked="false">Each new moon</button>
         <button type="button" role="radio" data-r="shabbat" aria-checked="false">Before each Shabbat</button>
         <button type="button" role="radio" data-r="any" aria-checked="false">Whenever I choose</button>
@@ -3925,8 +3924,9 @@ function arrangeShelves() {
   function drop() {
     if (busy) return; busy = true;
     { const r = $("pk-svg").getBoundingClientRect(); if (r.top < 60 || r.bottom > window.innerHeight) $("pk-svg").scrollIntoView({behavior: reduce() ? "auto" : "smooth", block: "center"}); }
-    const coin = $("pk-coin"), a = kind === "money" ? amt : 0;
-    st.coins.push({t: Date.now(), k: kind, a: a}); save(st); count();
+    const coin = $("pk-coin"), a = amt;
+    if (!(a > 0)) { busy = false; const el = $("pk-count"); if (el) el.textContent = "Choose an amount above first, then tap the coin."; return; }
+    st.coins.push({t: Date.now(), k: "money", a: a}); save(st); count();
     if (reduce()) { bell(); rise(); setTimeout(() => { busy = false; }, 1200); return; }
     let t0 = null; const wait = reduce() ? 0 : 450;
     function fall(ts) {
@@ -3944,13 +3944,13 @@ function arrangeShelves() {
   }
   function count() {
     const T = tally(), el = $("pk-count"); if (!el) return;
-    el.textContent = window.shabbatNow ? "The box is resting on the Sabbath." : T.n ? T.n + (T.n === 1 ? " coin" : " coins") + " in the box." : "The box is waiting for its first coin.";
+    el.textContent = window.shabbatNow ? "The box is resting on the Sabbath." : T.total ? "In the box: " + T.total : "The box is waiting for its first gift.";
     due();
   }
   function isDue() {
     const r = st.rhythm || "full", T = tally();
     if (!T.n) return false;
-    if (r === "full") return T.n >= 18;
+    if (r === "full") return T.total >= 18;
     if (r === "rc") return !!window.rcSeason;
     if (r === "shabbat") return new Date().getDay() === 5;
     return false;
@@ -3973,7 +3973,7 @@ function arrangeShelves() {
     $("pk-open").addEventListener("click", () => {
       const T = tally(), r = $("pk-ritual");
       const parts = Object.entries(T.by).filter(([k]) => k !== "money").map(([k, n]) => n + " of " + KN[k]);
-      $("pk-summary").textContent = T.n ? "What has gathered: " + T.n + (T.n === 1 ? " coin" : " coins") + (parts.length ? " (" + parts.join(", ") + ")" : "") + "." + (T.total ? " The amounts you chose add up to " + T.total + "." : "") : "The box is empty. Give a coin first, and return when the time comes.";
+      $("pk-summary").textContent = T.total ? "What has gathered: " + T.total + "." : "The box is empty. Give a coin first, and return when the time comes.";
       $("pk-given").hidden = !T.n; r.hidden = false; r.scrollIntoView({behavior: reduce() ? "auto" : "smooth", block: "start"});
     });
     $("pk-given").addEventListener("click", () => {
