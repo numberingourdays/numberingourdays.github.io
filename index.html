@@ -3944,7 +3944,7 @@ function arrangeShelves() {
   }
   function count() {
     const T = tally(), el = $("pk-count"); if (!el) return;
-    el.textContent = window.shabbatNow ? "The box is resting on the Sabbath." : T.n ? T.n + (T.n === 1 ? " coin" : " coins") + " in the box" + (T.total ? " · " + T.total + " noted" : "") : "The box is waiting for its first coin.";
+    el.textContent = window.shabbatNow ? "The box is resting on the Sabbath." : T.n ? T.n + (T.n === 1 ? " coin" : " coins") + " in the box." : "The box is waiting for its first coin.";
     due();
   }
   function isDue() {
@@ -3973,7 +3973,7 @@ function arrangeShelves() {
     $("pk-open").addEventListener("click", () => {
       const T = tally(), r = $("pk-ritual");
       const parts = Object.entries(T.by).filter(([k]) => k !== "money").map(([k, n]) => n + " of " + KN[k]);
-      $("pk-summary").textContent = T.n ? "What has gathered: " + T.n + (T.n === 1 ? " coin" : " coins") + (parts.length ? " (" + parts.join(", ") + ")" : "") + (T.total ? ", with " + T.total + " noted in money." : ".") : "The box is empty. Give a coin first, and return when the time comes.";
+      $("pk-summary").textContent = T.n ? "What has gathered: " + T.n + (T.n === 1 ? " coin" : " coins") + (parts.length ? " (" + parts.join(", ") + ")" : "") + "." + (T.total ? " The amounts you chose add up to " + T.total + "." : "") : "The box is empty. Give a coin first, and return when the time comes.";
       $("pk-given").hidden = !T.n; r.hidden = false; r.scrollIntoView({behavior: reduce() ? "auto" : "smooth", block: "start"});
     });
     $("pk-given").addEventListener("click", () => {
