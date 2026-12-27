@@ -653,9 +653,10 @@ body:not(.at-home) #theme-btn { display: none; }
 body.dusk .sc-c.lit .sc-glow { opacity: .8; }
 body:not(.at-home) #sc-btn, #sc-btn[hidden] { display: none; }
 body:not(.at-home) header.bar > .lamps { display: none; }
-body.at-home header.bar { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+body.at-home header.bar { display: grid; grid-template-columns: minmax(max-content,1fr) auto minmax(max-content,1fr); }
 @media (max-width: 420px) { body.at-home header.bar { column-gap: .5rem; } body.at-home header.bar > .lamps { gap: .25rem; } body.at-home .sacred-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; } }
 body.at-home header.bar > .lamps { display: flex; gap: .5rem; justify-self: start; }
+@media (max-width: 400px) { body.at-home .sacred-btn { width: 40px; height: 40px; min-width: 40px; min-height: 40px; } body.at-home .sacred-btn svg { width: 1.75rem; height: 1.75rem; } body.at-home header.bar > .lamps { gap: .2rem; } body.at-home header.bar { column-gap: .3rem; } body.at-home .size { gap: .25rem; } body.at-home .size button { min-width: 44px; min-height: 44px; padding-left: .45rem; padding-right: .45rem; } body.at-home #theme-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; } }
 body.at-home header.bar > .size { justify-self: center; }
 body.at-home header.bar > #mz-btn { justify-self: end; }
 
