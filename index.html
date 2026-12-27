@@ -2957,8 +2957,6 @@ audio[controls] { min-height: 48px; }
       <p class="small-day" style="margin-top:.8rem">Nothing needs to be emptied or sent on Friday. Friday afternoon is simply the last chance to add a coin before the box rests for Shabbat; it opens again after Havdalah.</p>
       <div id="pk-tithe" hidden>
         <p class="en-day" style="margin-top:.8rem"><strong>Setting aside a tithe.</strong> A coin is enough. The customary tithe is a tenth of what remains after what you need to live. Even one who receives tzedakah gives a little, so that everyone takes part in the giving.</p>
-        <label class="pk-own">Income received <input type="number" min="0" step="1" inputmode="decimal" id="pk-income"></label>
-        <p class="en-day" id="pk-tenth" aria-live="polite"></p>
       </div>
     </section>
     <div id="pk-live">
@@ -2978,29 +2976,26 @@ audio[controls] { min-height: 48px; }
         <p class="tr-day">L&rsquo;shem Yichud</p>
         <p class="en-day">For the coherence of the whole.</p>
       </div>
-      <p class="mo-cue">&rarr; One breath. What flows to me from the whole may flow through me back to the whole. Then choose your gift and tap the coin./p>
+      <p class="mo-cue">&rarr; One breath. What flows to me from the whole may flow through me back to the whole. Then tap the coin.</p>
     </section>
     </div>
     <section class="card-day pk-step" id="pk-give">
       <p class="lw-tag">2 · The coin</p>
       <h2>What are you giving?</h2>
-      <p class="small-day" style="margin-bottom:.7rem">Choose here, then tap the coin below.</p>
-      <div class="pk-chips" role="radiogroup" aria-label="Kind of gift" id="pk-kinds">
-        <button type="button" role="radio" data-k="money" aria-checked="true">Money</button>
-        <button type="button" role="radio" data-k="time" aria-checked="false">Time</button>
-        <button type="button" role="radio" data-k="kindness" aria-checked="false">An act of kindness</button>
-        <button type="button" role="radio" data-k="earth" aria-checked="false">Care for the earth</button>
-      </div>
+      <p class="small-day" style="margin-bottom:.7rem">Choose an amount, in your own currency, then tap the coin below. Or simply tap the coin: a coin is enough. The amount stays only on this device.</p>
       <div id="pk-amounts">
-        <p class="small-day" style="margin:.9rem 0 .4rem">An amount, if you wish to note one. It stays only on this device.</p>
         <div class="pk-chips" role="radiogroup" aria-label="Amount">
-          <button type="button" role="radio" data-a="0" aria-checked="true">No amount</button>
+          <button type="button" role="radio" data-a="0" aria-checked="true">Just a coin</button>
+          <button type="button" role="radio" data-a="1" aria-checked="false">1</button>
+          <button type="button" role="radio" data-a="5" aria-checked="false">5</button>
+          <button type="button" role="radio" data-a="10" aria-checked="false">10</button>
           <button type="button" role="radio" data-a="18" aria-checked="false">18 &middot; chai</button>
           <button type="button" role="radio" data-a="36" aria-checked="false">36 &middot; double chai</button>
-          <button type="button" role="radio" data-a="other" aria-checked="false">My own amount</button>
+          <button type="button" role="radio" data-a="other" aria-checked="false">Your own amount</button>
         </div>
         <label class="pk-own" id="pk-own-wrap" hidden>Amount <input type="number" min="0" step="1" inputmode="decimal" id="pk-own"></label>
       </div>
+      <p class="small-day" style="margin-top:.8rem">Giving time, kindness or care for the earth? Those have their place in <a href="#mitzvah" style="color:var(--day-accent);font-weight:700">the Mitzvah of the Day</a>.</p>
       <label class="loop" style="color:var(--day-ink);margin-top:.8rem"><input type="checkbox" id="pk-sound" checked> Sound of the bell</label>
     </section>
     <div class="pk-stage">
@@ -3046,7 +3041,7 @@ audio[controls] { min-height: 48px; }
         <p class="en-day" id="pk-summary"></p>
         <p class="mo-cue">&rarr; Hold what has gathered for one breath. Then ask:</p>
         <p class="en-day"><strong>Where shall this flow?</strong></p>
-        <p class="en-day">Let the answer come: a cause, a person, a place in need, an hour offered, a kindness carried out. Then give it, in the world.</p>
+        <p class="en-day">Let the answer come: a cause, a person, a place in need. Then give it, in the world.</p>
         <div class="prayer">
           <p class="he-script" lang="he" dir="rtl">עוֹלָם חֶסֶד יִבָּנֶה</p>
           <p class="tr-day">Olam chesed yibaneh</p>
@@ -3966,21 +3961,19 @@ function arrangeShelves() {
   }
   function init() {
     if (!$("pk-svg")) return; drawTree(); count();
-    radios($("pk-kinds"), "k", v => { kind = v; $("pk-amounts").hidden = v !== "money"; });
     radios(document.querySelector('#pk-amounts .pk-chips'), "a", v => { $("pk-own-wrap").hidden = v !== "other"; amt = v === "other" ? (+$("pk-own").value || 0) : +v; });
     $("pk-own").addEventListener("input", () => { amt = +$("pk-own").value || 0; });
     const gr = $("pk-give-r"), giveSet = () => { const g = st.give == null ? ["shabbat"] : st.give === "all" ? ["daily", "shabbat", "income"] : Array.isArray(st.give) ? st.give : [st.give]; return g; };
     const paintG = () => { const g = giveSet(); gr.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", g.includes(b.dataset.g) ? "true" : "false")); $("pk-tithe").hidden = !g.includes("income"); };
     gr.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const g = giveSet().slice(), i = g.indexOf(b.dataset.g); if (i >= 0) g.splice(i, 1); else g.push(b.dataset.g); st.give = g; save(st); paintG(); }));
     paintG();
-    $("pk-income").addEventListener("input", () => { const v = +$("pk-income").value || 0; $("pk-tenth").textContent = v ? "A tenth would be " + (Math.round(v) / 10).toFixed(2).replace(/\.00$/, "") + ". Give what you can; a coin is enough." : ""; });
     const rb = $("pk-rhythm"); rb.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", b.dataset.r === (st.rhythm || "full") ? "true" : "false"));
     radios(rb, "r", v => { st.rhythm = v; save(st); due(); });
     const cn = $("pk-coin"); cn.addEventListener("click", drop); cn.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drop(); } });
     $("pk-open").addEventListener("click", () => {
       const T = tally(), r = $("pk-ritual");
-      const parts = Object.entries(T.by).map(([k, n]) => n + " of " + KN[k]);
-      $("pk-summary").textContent = T.n ? "What has gathered: " + T.n + (T.n === 1 ? " coin" : " coins") + " (" + parts.join(", ") + ")" + (T.total ? ", with " + T.total + " noted in money." : ".") : "The box is empty. Give a coin first, and return when the time comes.";
+      const parts = Object.entries(T.by).filter(([k]) => k !== "money").map(([k, n]) => n + " of " + KN[k]);
+      $("pk-summary").textContent = T.n ? "What has gathered: " + T.n + (T.n === 1 ? " coin" : " coins") + (parts.length ? " (" + parts.join(", ") + ")" : "") + (T.total ? ", with " + T.total + " noted in money." : ".") : "The box is empty. Give a coin first, and return when the time comes.";
       $("pk-given").hidden = !T.n; r.hidden = false; r.scrollIntoView({behavior: reduce() ? "auto" : "smooth", block: "start"});
     });
     $("pk-given").addEventListener("click", () => {
