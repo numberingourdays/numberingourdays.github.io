@@ -663,6 +663,26 @@ body.at-home header.bar > #mz-btn { justify-self: end; }
 @media (prefers-reduced-motion: no-preference) { #sc-btn .sc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: nt-flicker 2.4s ease-in-out infinite; } }
 
 
+
+/* First-visit welcome */
+#welcome-dlg { border: none; padding: 0; margin: auto; width: min(96vw, 46rem); max-height: 96vh; border-radius: 18px; background: #0f1530; color: #f3ead2; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+#welcome-dlg::backdrop { background: rgba(6,9,22,.82); }
+#welcome-dlg .wl-in { padding: 1rem 1rem 1.2rem; display: flex; flex-direction: column; gap: .8rem; max-height: 94vh; overflow: auto; box-sizing: border-box; }
+#welcome-dlg .wl-in[hidden], #welcome-dlg .wl-play[hidden] { display: none; }
+#welcome-dlg video { width: 100%; max-height: 66vh; border-radius: 12px; background: #000; display: block; object-fit: contain; }
+#welcome-dlg h2 { margin: .2rem 0 0; text-align: center; color: #e3c27a; font-size: 1.35em; }
+#welcome-dlg .wl-sub { text-align: center; margin: 0; color: #d9cfb5; }
+#welcome-dlg .wl-btns { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+#welcome-dlg .wl-btns button, #welcome-dlg .wl-door { font: inherit; font-weight: 700; min-height: 52px; padding: .6rem 1.2rem; border-radius: 14px; cursor: pointer; }
+#welcome-dlg .wl-play { background: #e3c27a; color: #1d2433; border: 2px solid #e3c27a; }
+#welcome-dlg .wl-skip { background: transparent; color: #f3ead2; border: 2px solid rgba(227,194,122,.6); }
+#welcome-dlg .wl-doors { display: flex; flex-direction: column; gap: .55rem; }
+#welcome-dlg .wl-door { display: block; width: 100%; text-align: left; background: rgba(227,194,122,.1); color: #f3ead2; border: 2px solid rgba(227,194,122,.45); text-decoration: none; box-sizing: border-box; }
+#welcome-dlg .wl-door small { display: block; font-weight: 400; color: #d9cfb5; margin-top: .15rem; }
+#welcome-dlg .wl-door:hover, #welcome-dlg .wl-door:focus-visible { background: rgba(227,194,122,.22); }
+#welcome-dlg button:focus-visible, #welcome-dlg a:focus-visible { outline: 3px solid #e3c27a; outline-offset: 2px; }
+#welcome-dlg .wl-foot { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin-top: .2rem; }
+#welcome-dlg .wl-foot button { font: inherit; background: none; border: none; color: #e3c27a; text-decoration: underline; cursor: pointer; min-height: 44px; padding: .3rem .5rem; }
 /* Home page tour */
 #tour-hl { position: fixed; z-index: 1000; border: 3px solid #e3c27a; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(8,12,30,.62); pointer-events: none; transition: top .35s ease, left .35s ease, width .35s ease, height .35s ease; }
 #tour-card { position: fixed; z-index: 1001; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(94vw, 34rem); max-height: 58vh; overflow: auto; background: var(--day-card, #fff); color: var(--day-ink, #1d2433); border: 2px solid #e3c27a; border-radius: 16px; padding: 1.1rem 1.2rem 1rem; box-shadow: 0 10px 30px rgba(0,0,0,.35); box-sizing: border-box; }
@@ -774,7 +794,27 @@ audio[controls] { min-height: 48px; }
     <button type="button" data-th="light"><span>Always light</span><small>Dark words on a light page, day and night</small></button>
     <button type="button" data-th="dark"><span>Always dark</span><small>Light words on a dark page, day and night</small></button>
   </div></dialog>
-  <dialog id="install" aria-labelledby="in-title"><div class="sd-top"><h2 id="in-title">Keep it on your device</h2><button type="button" class="sd-x" id="in-x">Close</button></div><div id="in-body"></div></dialog>
+  <dialog id="welcome-dlg" aria-labelledby="wl-title">
+  <div class="wl-in" id="wl-video-step">
+    <h2 id="wl-title">Welcome</h2>
+    <video id="wl-video" controls playsinline preload="none"></video>
+    <div class="wl-btns"><button type="button" class="wl-play" id="wl-play">Watch the welcome &middot; 4 minutes</button><button type="button" class="wl-skip" id="wl-skip">Enter the app</button></div>
+  </div>
+  <div class="wl-in" id="wl-door-step" hidden>
+    <h2 id="wl-door-title">Where are you standing today?</h2>
+    <p class="wl-sub">Touch the one that feels closest. Wherever you stand, there is a place to begin.</p>
+    <div class="wl-doors">
+      <a class="wl-door" href="#mourning">Grieving a loss<small>Loss, Mourning and Remembrance</small></a>
+      <a class="wl-door" href="#mi-sheberach">Facing illness, or waiting for healing<small>Mi Sheberach, the blessing for healing</small></a>
+      <a class="wl-door" href="#psalms">Fear, or a sleepless night<small>Psalms for the moments we face</small></a>
+      <a class="wl-door" href="#cycle-lifespan">Growing older<small>The Lifespan Cycle</small></a>
+      <a class="wl-door" href="#ls-unfolding">Caring for someone<small>Blessing Children and Loved Ones</small></a>
+      <a class="wl-door" href="#begin">A new beginning, or simply curious<small>Begin here</small></a>
+    </div>
+    <div class="wl-foot"><button type="button" data-tour id="wl-tour">Take a short tour of the home page</button><button type="button" id="wl-home">Go to the home page</button></div>
+  </div>
+</dialog>
+<dialog id="install" aria-labelledby="in-title"><div class="sd-top"><h2 id="in-title">Keep it on your device</h2><button type="button" class="sd-x" id="in-x">Close</button></div><div id="in-body"></div></dialog>
   <dialog id="sacred" aria-labelledby="sd-title"><div class="sd-top"><h2 id="sd-title"></h2><button type="button" class="sd-x" id="sd-x">Close</button></div><div class="sd-open" id="sd-open"></div><p class="small-day sd-intro" id="sd-intro"></p><div id="sd-body"></div><p class="small-day sd-close" id="sd-close"></p></dialog>
 
   <main id="view-home" class="view">
@@ -833,6 +873,7 @@ audio[controls] { min-height: 48px; }
       <p>Numbering Our Days is a free offering by Meyer ben Leah. There is nothing to sign up for and nothing to buy, and everyone is welcome, whatever their background. The practices are drawn from Holo-Judaic Practice, and the songs, images, and videos are original works: contemporary expressions rooted in the Judaic tradition, carrying its psalms, blessings, and prayers into new song and image. New practices, songs, and guidance are added as they are made. It is a living work, tended as long as its author is able, and made to remain freely available beyond that.</p>
       <p>Meyer ben Leah is a contemplative and lived inquiry artist, a transpersonal psychologist, and a Kohen, of the priestly lineage. He holds a doctorate in transpersonal psychology and doctoral certification in spiritual guidance, completed a supervised clinical internship guiding individuals and groups, published seminal research on the experience of Divine guidance across cultures and traditions, and developed Holo-Judaic Practice, the practice at the heart of Numbering Our Days, for personal and collective healing, growth, resiliency building and transformation in a form that could speak across the full spectrum of observant and secular Judaic experience.</p>
       <button type="button" class="install-open" id="install-open">Keep Numbering Our Days on your device &rarr;</button>
+      <button type="button" class="install-open" data-welcome>Watch the welcome video &rarr;</button>
       <button type="button" class="install-open" data-tour>Take a short tour of the home page &rarr;</button>
       <p>Numbering Our Days may be freely shared, copied, and hosted again by anyone, now and in the years to come, with credit to Meyer ben Leah. It is a gift, and it may not be sold. (Creative Commons BY-NC 4.0)</p>
       <p>Nothing is collected here. There are no accounts and no tracking. Your city, the names you remember, and your tzedakah stay only on your own device.</p>
@@ -853,7 +894,7 @@ audio[controls] { min-height: 48px; }
       <p class="tr-day">Shevirat haKelim, Tikkun haOlam</p>
       <p class="en-day">The vessels shattered; the work of repair began.</p>
     </div>
-    <p style="text-align:center;margin:-.4rem 0 1.4rem"><button type="button" class="install-open" data-tour>Take a short tour of the home page &rarr;</button></p>
+    <p style="text-align:center;margin:-.4rem 0 1.4rem;display:flex;flex-direction:column;align-items:center;gap:.4rem"><button type="button" class="install-open" data-welcome>Watch the welcome video &rarr;</button><button type="button" class="install-open" data-tour>Take a short tour of the home page &rarr;</button></p>
 
     <p class="en-day">This practice was born from shattering. After the recent reemergence of an ancient darkness that has haunted us all for generations, something broke open in me that I did not know could break. I was homebound by illness, living with limited means, beyond the reach of a congregation and of the books and sacred objects that fuller practice assumes. Night after night I was haunted by nightmares.</p>
     <p class="en-day">So I let those limits become the design. I needed a practice that fit the life I was actually living: nothing held in the hands, everything held in the body, the breath, and memory. As that practice took shape in me, the nightmares stopped. This offering begins where I had to begin.</p>
@@ -911,7 +952,7 @@ audio[controls] { min-height: 48px; }
     </section>
 
     <section class="card-day" id="begin-objects">
-      <p class="lw-tag">Sacred objects</p>
+      <p class="lw-tag">Virtual Sanctuary</p>
       <h2>A few lights to tend</h2>
       <p class="en-day">The practices are carried in memory and need no objects. Still, a few sacred objects live quietly in the app, for the moments when something to see and touch helps hold the attention. Some wait at the entrance; others appear only in their time.</p>
     <ul class="list">
@@ -5441,6 +5482,38 @@ function makeCandles() {
 
 document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[data-sacred]"); if (!a) return; e.preventDefault(); const b = document.getElementById(a.dataset.sacred); if (b) b.click(); });
 
+
+/* First-visit welcome video and doorways */
+(function () {
+  const dlg = document.getElementById("welcome-dlg"); if (!dlg || !dlg.showModal) return;
+  const v = document.getElementById("wl-video"), vs = document.getElementById("wl-video-step"), ds = document.getElementById("wl-door-step");
+  const seen = () => { try { return localStorage.getItem("nod-welcomed") === "1"; } catch (e) { return true; } };
+  const mark = () => { try { localStorage.setItem("nod-welcomed", "1"); } catch (e) {} };
+  function pick() {
+    const tall = window.innerHeight > window.innerWidth;
+    const src = tall ? "media/welcome-tall.mp4" : "media/welcome-wide.mp4";
+    if (v.getAttribute("src") !== src) { v.setAttribute("src", src); v.setAttribute("poster", tall ? "media/welcome-tall-poster.jpg" : "media/welcome-wide-poster.jpg"); }
+  }
+  function doors() { try { v.pause(); } catch (e) {} vs.hidden = true; ds.hidden = false; mark(); const f = ds.querySelector(".wl-door"); if (f) f.focus(); }
+  function close() { try { v.pause(); } catch (e) {} mark(); if (dlg.open) dlg.close(); }
+  window.openWelcome = function (direct) {
+    pick(); vs.hidden = !!direct; ds.hidden = !direct;
+    if (!dlg.open) dlg.showModal();
+    (direct ? ds.querySelector(".wl-door") : document.getElementById("wl-play")).focus();
+  };
+  document.getElementById("wl-play").addEventListener("click", () => { pick(); const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); });
+  document.getElementById("wl-skip").addEventListener("click", doors);
+  v.addEventListener("ended", doors);
+  v.addEventListener("play", () => { document.getElementById("wl-play").hidden = true; document.getElementById("wl-skip").textContent = "Continue"; });
+  document.getElementById("wl-home").addEventListener("click", () => { close(); location.hash = ""; window.scrollTo(0, 0); });
+  ds.querySelectorAll(".wl-door").forEach(a => a.addEventListener("click", () => close()));
+  document.getElementById("wl-tour").addEventListener("click", () => close(), true);
+  dlg.addEventListener("cancel", () => { mark(); try { v.pause(); } catch (e) {} });
+  dlg.addEventListener("close", () => { try { v.pause(); } catch (e) {} document.getElementById("wl-play").hidden = false; document.getElementById("wl-skip").textContent = "Enter the app"; });
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-welcome]"); if (!b) return; e.preventDefault(); window.openWelcome(false); });
+  const h = (location.hash || "").replace(/^#/, "");
+  if (!seen() && (h === "" || h === "home")) setTimeout(() => window.openWelcome(false), 600);
+})();
 /* A gentle tour of the home page */
 (function () {
   const STEPS = [
