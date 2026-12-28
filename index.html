@@ -669,7 +669,13 @@ body.at-home header.bar > #mz-btn { justify-self: end; }
 #view-begin .bg-all { margin: 0 auto .2rem; }
 #view-begin .bg-listen { font: inherit; font-size: .9em; font-weight: 700; display: inline-flex; align-self: flex-start; justify-self: start; width: auto !important; max-width: 100%; align-items: center; min-height: 44px; padding: .35rem .9rem; margin: 0 0 .6rem; border-radius: 999px; border: 2px solid var(--day-accent); background: transparent; color: var(--day-accent); cursor: pointer; }
 #view-begin .bg-listen[aria-pressed="true"] { background: var(--day-accent); color: #fff; }
-#view-begin .bg-read { display: block; }
+#view-begin .bg-ways { border: 2px solid #e3c27a; background: rgba(227,194,122,.10); }
+#view-begin .bg-ways-btns { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; }
+#view-begin .bg-ways-btns .install-open, #view-begin .bg-ways-btns .bg-all { margin: 0; width: 100%; }
+#view-begin .bg-ways-btns .install-open { font: inherit; font-weight: 700; min-height: 52px; padding: .55rem 1rem; border-radius: 14px; border: 2px solid var(--day-accent); background: transparent; color: var(--day-accent); cursor: pointer; }
+#view-begin .bg-ways-btns .install-open:hover { background: rgba(227,194,122,.15); }
+#view-begin .bg-read h1 { margin-top: .2rem; }
+
 #view-begin .bg-reading { outline: 3px solid #e3c27a; outline-offset: 6px; border-radius: 14px; }
 /* First-visit welcome */
 #welcome-dlg { border: none; padding: 0; margin: auto; width: min(96vw, 46rem); max-height: 96vh; border-radius: 18px; background: #0f1530; color: #f3ead2; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
@@ -895,21 +901,24 @@ audio[controls] { min-height: 48px; }
 
   <main id="view-begin" class="view" hidden>
     <p class="kicker-day">Numbering Our Days &middot; Begin here</p>
-    <h1>Born from shattering</h1>
+    <section class="card-day bg-ways" aria-label="Ways to begin">
+      <p class="lw-tag">Listen, watch, or take the tour</p>
+      <div class="bg-ways-btns"><button type="button" class="big-play bg-all" id="bg-all" aria-pressed="false">&#9654;&ensp;Listen to this page &middot; about 20 minutes</button><button type="button" class="install-open" data-welcome>Watch the welcome video &rarr;</button><button type="button" class="install-open" data-tour>Take a short tour of the home page &rarr;</button></div>
+    </section>
+
+    <section class="card-day bg-read" data-t="0">
+      <button type="button" class="bg-listen" data-t="0" aria-label="Listen to this section, 2:10">&#9654;&ensp;Listen &middot; 2:10</button>
+      <h1>Born from shattering</h1>
     <div class="prayer begin-motto" style="margin:1.4rem 0 1.6rem">
       <p class="he-script" lang="he" dir="rtl">שְׁבִירַת הַכֵּלִים<br>תִּקּוּן הָעוֹלָם</p>
       <p class="tr-day">Shevirat haKelim, Tikkun haOlam</p>
       <p class="en-day">The vessels shattered; the work of repair began.</p>
     </div>
-    <p style="text-align:center;margin:-.4rem 0 1.4rem;display:flex;flex-direction:column;align-items:center;gap:.4rem"><button type="button" class="big-play bg-all" id="bg-all" aria-pressed="false">&#9654;&ensp;Listen to this page &middot; about 20 minutes</button><button type="button" class="install-open" data-welcome>Watch the welcome video &rarr;</button><button type="button" class="install-open" data-tour>Take a short tour of the home page &rarr;</button></p>
-
-    <div class="bg-read" data-t="0">
-      <button type="button" class="bg-listen" data-t="0" aria-label="Listen to this section, 2:10">&#9654;&ensp;Listen &middot; 2:10</button>
     <p class="en-day">This practice was born from shattering. After the recent reemergence of an ancient darkness that has haunted us all for generations, something broke open in me that I did not know could break. I was homebound by illness, living with limited means, beyond the reach of a congregation and of the books and sacred objects that fuller practice assumes. Night after night I was haunted by nightmares.</p>
     <p class="en-day">So I let those limits become the design. I needed a practice that fit the life I was actually living: nothing held in the hands, everything held in the body, the breath, and memory. As that practice took shape in me, the nightmares stopped. This offering begins where I had to begin.</p>
     <p class="en-day">Your shattering may have a different name: a diagnosis, a death, a body that no longer does what it did, a trauma that will not stay in the past, the slow losses of growing old. Or it may be a hopeful one: an old way of living that no longer works, breaking open so that something truer can grow. Whatever its name, the tradition knows this moment. It calls it the shattering of the vessels, and it teaches that repair begins inside the breaking.</p>
     <p class="small-day" style="text-align:right">Meyer ben Leah</p>
-    </div>
+    </section>
 
     <section class="card-day" data-t="1">
       <button type="button" class="bg-listen" data-t="1" aria-label="Listen to this section, 0:39">&#9654;&ensp;Listen &middot; 0:39</button>
