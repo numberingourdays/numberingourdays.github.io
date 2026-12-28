@@ -664,6 +664,13 @@ body.at-home header.bar > #mz-btn { justify-self: end; }
 
 
 
+
+/* Begin here: listening */
+#view-begin .bg-all { margin: 0 auto .2rem; }
+#view-begin .bg-listen { font: inherit; font-size: .9em; font-weight: 700; display: inline-flex; align-self: flex-start; justify-self: start; width: auto !important; max-width: 100%; align-items: center; min-height: 44px; padding: .35rem .9rem; margin: 0 0 .6rem; border-radius: 999px; border: 2px solid var(--day-accent); background: transparent; color: var(--day-accent); cursor: pointer; }
+#view-begin .bg-listen[aria-pressed="true"] { background: var(--day-accent); color: #fff; }
+#view-begin .bg-read { display: block; }
+#view-begin .bg-reading { outline: 3px solid #e3c27a; outline-offset: 6px; border-radius: 14px; }
 /* First-visit welcome */
 #welcome-dlg { border: none; padding: 0; margin: auto; width: min(96vw, 46rem); max-height: 96vh; border-radius: 18px; background: #0f1530; color: #f3ead2; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
 #welcome-dlg::backdrop { background: rgba(6,9,22,.82); }
@@ -894,21 +901,26 @@ audio[controls] { min-height: 48px; }
       <p class="tr-day">Shevirat haKelim, Tikkun haOlam</p>
       <p class="en-day">The vessels shattered; the work of repair began.</p>
     </div>
-    <p style="text-align:center;margin:-.4rem 0 1.4rem;display:flex;flex-direction:column;align-items:center;gap:.4rem"><button type="button" class="install-open" data-welcome>Watch the welcome video &rarr;</button><button type="button" class="install-open" data-tour>Take a short tour of the home page &rarr;</button></p>
+    <p style="text-align:center;margin:-.4rem 0 1.4rem;display:flex;flex-direction:column;align-items:center;gap:.4rem"><button type="button" class="big-play bg-all" id="bg-all" aria-pressed="false">&#9654;&ensp;Listen to this page &middot; about 20 minutes</button><button type="button" class="install-open" data-welcome>Watch the welcome video &rarr;</button><button type="button" class="install-open" data-tour>Take a short tour of the home page &rarr;</button></p>
 
+    <div class="bg-read" data-t="0">
+      <button type="button" class="bg-listen" data-t="0" aria-label="Listen to this section, 2:10">&#9654;&ensp;Listen &middot; 2:10</button>
     <p class="en-day">This practice was born from shattering. After the recent reemergence of an ancient darkness that has haunted us all for generations, something broke open in me that I did not know could break. I was homebound by illness, living with limited means, beyond the reach of a congregation and of the books and sacred objects that fuller practice assumes. Night after night I was haunted by nightmares.</p>
     <p class="en-day">So I let those limits become the design. I needed a practice that fit the life I was actually living: nothing held in the hands, everything held in the body, the breath, and memory. As that practice took shape in me, the nightmares stopped. This offering begins where I had to begin.</p>
     <p class="en-day">Your shattering may have a different name: a diagnosis, a death, a body that no longer does what it did, a trauma that will not stay in the past, the slow losses of growing old. Or it may be a hopeful one: an old way of living that no longer works, breaking open so that something truer can grow. Whatever its name, the tradition knows this moment. It calls it the shattering of the vessels, and it teaches that repair begins inside the breaking.</p>
     <p class="small-day" style="text-align:right">Meyer ben Leah</p>
+    </div>
 
-    <section class="card-day">
+    <section class="card-day" data-t="1">
+      <button type="button" class="bg-listen" data-t="1" aria-label="Listen to this section, 0:39">&#9654;&ensp;Listen &middot; 0:39</button>
       <p class="lw-tag">Orientation</p>
       <h2>The tent is open</h2>
       <p class="en-day">You are not asked to hold any particular belief, background, or affiliation. Abraham and Sarah kept their tent open on all four sides, so travelers from any direction could find welcome. If you have found your way here, the tent is open.</p>
       <p class="en-day">Take what serves your grounding, meet yourself exactly where you are, and let the rest wait.</p>
     </section>
 
-    <section class="card-day">
+    <section class="card-day" data-t="2">
+      <button type="button" class="bg-listen" data-t="2" aria-label="Listen to this section, 1:50">&#9654;&ensp;Listen &middot; 1:50</button>
       <p class="lw-tag">The ground beneath the practice</p>
       <h2>The reality beneath the surface</h2>
       <p class="en-day">Look at your hand. It seems solid and separate. Yet physics tells us it is mostly space, a pattern of fields held in relationship, never still. The physicist David Bohm described reality as one continuous movement in two dimensions: an <em>implicate</em> order, the enfolded depth where everything is connected, and an <em>explicate</em> order, the world of form that unfolds from it. He called the movement between them the <em>holomovement</em>.</p>
@@ -916,21 +928,24 @@ audio[controls] { min-height: 48px; }
       <p class="en-day">That movement runs two ways at once: toward coherence, connection and wholeness, and toward decoherence, fragmentation and things falling apart. Both are real, at every scale. The question this practice asks is simple: <strong>which direction will you amplify?</strong></p>
     </section>
 
-    <section class="card-day">
+    <section class="card-day" data-t="3">
+      <button type="button" class="bg-listen" data-t="3" aria-label="Listen to this section, 1:21">&#9654;&ensp;Listen &middot; 1:21</button>
       <p class="lw-tag">Who you are in this</p>
       <h2>We are also its priests</h2>
       <p class="en-day">The heart of the Jewish path is to bring the sacred into the ordinary and to repair what has come apart. In the language of this practice, that means living as a <em>threshold agent</em>: someone who stays tuned to the deeper order while living fully in the ordinary world, and who helps keep the pathways between depth and surface open.</p>
       <p class="en-day">If illness, age, grief or trauma has brought you here, you are already standing at a threshold. The structures that held your life have loosened. That is painful, and it is real. It also puts you exactly where this work is done. You are not only someone a hard season wounds. You can be one of its priests: a point in the field where the movement toward wholeness grows stronger, sometimes through nothing more than one honest breath at a threshold.</p>
     </section>
 
-    <section class="card-day">
+    <section class="card-day" data-t="4">
+      <button type="button" class="bg-listen" data-t="4" aria-label="Listen to this section, 1:15">&#9654;&ensp;Listen &middot; 1:15</button>
       <p class="lw-tag">Why the practices are short</p>
       <h2>Designed to be carried</h2>
       <p class="en-day">Every practice here is memorizable. None needs a book, a building, an object, or a connection: only a body, a breath, and the practice held in memory. Full prayers are compressed into single lines; ritual objects become gestures or inner acts. This is not a shortcut. It is the design.</p>
       <p class="en-day">Traditional practice assumes books, objects, a place to gather and unhurried time. Where you have them, they are a gift. But illness, isolation, confinement and loss can put them out of reach, and a practice carried in memory survives what objects do not. The inner Shabbat can be entered in a hospital bed. A single whispered word can hold the field when nothing else can.</p>
     </section>
 
-    <section class="card-day">
+    <section class="card-day" data-t="5">
+      <button type="button" class="bg-listen" data-t="5" aria-label="Listen to this section, 2:38">&#9654;&ensp;Listen &middot; 2:38</button>
       <p class="lw-tag">A map of the whole</p>
       <h2>One practice, many rhythms</h2>
       <p class="en-day">The practice rests on the <strong>Foundation Codes</strong>, seven short Hebrew phrases, beginning with <em>Hashem</em>, &ldquo;the Name&rdquo; (of the Nameless): a name that is only a placeholder, pointing to a Source no name can hold. From them grow the cycles of sacred time, each one nested in the next:</p>
@@ -943,7 +958,8 @@ audio[controls] { min-height: 48px; }
       <p class="en-day">The four doorways of this offering are ways of carrying that one practice: <strong>Sacred Time</strong> holds the practices themselves; <strong>Sacred Media</strong> carries them in song and image; <strong>Living Wisdom</strong> turns them toward your own life&rsquo;s journey; and the <strong>Wisdom Circle</strong> carries them into community.</p>
     </section>
 
-    <section class="card-day">
+    <section class="card-day" data-t="6">
+      <button type="button" class="bg-listen" data-t="6" aria-label="Listen to this section, 1:06">&#9654;&ensp;Listen &middot; 1:06</button>
       <p class="lw-tag">Moving among the cycles</p>
       <h2>Not a ladder, but wheels within wheels</h2>
       <p class="en-day">The eight cycles are not steps to be taken in order. They turn together, each within the others, and each can be entered on its own.</p>
@@ -951,7 +967,8 @@ audio[controls] { min-height: 48px; }
       <p class="en-day">Begin wherever you are drawn, or wherever life places you today. The others will meet you in their own time.</p>
     </section>
 
-    <section class="card-day" id="begin-objects">
+    <section class="card-day" id="begin-objects" data-t="7">
+      <button type="button" class="bg-listen" data-t="7" aria-label="Listen to this section, 1:38">&#9654;&ensp;Listen &middot; 1:38</button>
       <p class="lw-tag">Virtual Sanctuary</p>
       <h2>A few lights to tend</h2>
       <p class="en-day">The practices are carried in memory and need no objects. Still, a few sacred objects live quietly in the app, for the moments when something to see and touch helps hold the attention. Some wait at the entrance; others appear only in their time.</p>
@@ -966,7 +983,8 @@ audio[controls] { min-height: 48px; }
     </ul>
     </section>
 
-    <section class="card-day" id="begin-words">
+    <section class="card-day" id="begin-words" data-t="8">
+      <button type="button" class="bg-listen" data-t="8" aria-label="Listen to this section, 2:49">&#9654;&ensp;Listen &middot; 2:49</button>
       <p class="lw-tag">How the words are translated</p>
       <h2>Names that open inward</h2>
       <p class="en-day">The Hebrew of the prayers stays as it has always been. The English beside it is not always a word-for-word translation. Many names in the prayers point to people, places and peoples. Here, the English renders them as living dimensions of our own being, so that a prayer can be received from within as well as said.</p>
@@ -987,7 +1005,8 @@ audio[controls] { min-height: 48px; }
       <p class="small-day">The monthly moonrise, moonset and tide practice gathers several of them into one line: &ldquo;I enter the Ancestor threshold and bring awareness to the ancestral line of King David, the Anointed One, and the potential emergence of Mashiach consciousness and the awareness of our Collective Self through the journey of the Awakening Self toward the Community of Wholeness where Peace flows.&rdquo;</p>
     </section>
 
-    <section class="card-day">
+    <section class="card-day" data-t="9">
+      <button type="button" class="bg-listen" data-t="9" aria-label="Listen to this section, 4:33">&#9654;&ensp;Listen &middot; 4:33</button>
       <p class="lw-tag">How to begin</p>
       <h2>Start small, and read your own field</h2>
       <p class="en-day">You do not need to take on the whole architecture. Begin with one code, the first: <em>Hashem</em>, &ldquo;the Name&rdquo; (of the Nameless).</p>
@@ -5483,6 +5502,42 @@ function makeCandles() {
 document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[data-sacred]"); if (!a) return; e.preventDefault(); const b = document.getElementById(a.dataset.sacred); if (b) b.click(); });
 
 
+/* Begin here read aloud */
+(function () {
+  const FILES = ["begin-01-shattering", "begin-02-tent", "begin-03-reality", "begin-04-priests", "begin-05-carried", "begin-06-rhythms", "begin-07-wheels", "begin-08-sanctuary", "begin-09-names", "begin-10-start"];
+  const DUR = ["2:10", "0:39", "1:50", "1:21", "1:15", "2:38", "1:06", "1:38", "2:49", "4:33"];
+  const au = new Audio(); au.preload = "none"; let cur = -1, all = false;
+  const card = n => document.querySelector('#view-begin [data-t="' + n + '"]:not(button)');
+  function ui() {
+    document.querySelectorAll("#view-begin .bg-listen").forEach(b => { const n = +b.dataset.t, on = n === cur && !au.paused; b.setAttribute("aria-pressed", on ? "true" : "false"); b.innerHTML = (on ? "\u275a\u275a\u2002Pause" : (n === cur && au.currentTime > 0 ? "\u25b6\u2002Continue" : "\u25b6\u2002Listen")) + " \u00b7 " + DUR[n]; });
+    document.querySelectorAll("#view-begin .bg-reading").forEach(e => e.classList.remove("bg-reading"));
+    if (cur >= 0) { const c = card(cur); if (c) c.classList.add("bg-reading"); }
+    const a = document.getElementById("bg-all");
+    if (a) { const on = all && !au.paused; a.setAttribute("aria-pressed", on ? "true" : "false"); a.textContent = on ? "\u275a\u275a\u2002Pause the reading" : (all && cur >= 0 ? "\u25b6\u2002Continue listening" : "\u25b6\u2002Listen to this page \u00b7 about 20 minutes"); }
+  }
+  function play(n, scroll) {
+    cur = n; au.src = "media/" + FILES[n] + ".mp3";
+    const pr = au.play(); if (pr && pr.catch) pr.catch(() => {});
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({title: "Begin here", artist: "Numbering Our Days", album: "Meyer ben Leah", artwork: [{src: "media/emblem.jpg", sizes: "512x512", type: "image/jpeg"}]}); } catch (e) {}
+    if (scroll) { const c = card(n); if (c) { const hb = document.querySelector("header.bar"); const off = (hb ? hb.getBoundingClientRect().bottom : 60) + 16; window.scrollTo({top: c.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth"}); } }
+    ui();
+  }
+  au.addEventListener("play", ui); au.addEventListener("pause", ui);
+  au.addEventListener("ended", () => { if (all && cur < FILES.length - 1) play(cur + 1, true); else { all = false; cur = -1; ui(); } });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("#view-begin .bg-listen, #bg-all"); if (!b) return;
+    if (b.id === "bg-all") {
+      if (all && !au.paused) { au.pause(); return; }
+      if (all && cur >= 0) { au.play(); return; }
+      all = true; play(0, true); return;
+    }
+    const n = +b.dataset.t;
+    if (n === cur && !au.paused) { au.pause(); return; }
+    if (n === cur && au.currentTime > 0) { au.play(); return; }
+    all = false; play(n, false);
+  });
+  window.addEventListener("hashchange", () => { const p = document.getElementById("view-begin"); if (p && p.hidden && !au.paused) au.pause(); });
+})();
 /* First-visit welcome video and doorways */
 (function () {
   const dlg = document.getElementById("welcome-dlg"); if (!dlg || !dlg.showModal) return;
