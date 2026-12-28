@@ -662,6 +662,19 @@ body.at-home header.bar > #mz-btn { justify-self: end; }
 
 @media (prefers-reduced-motion: no-preference) { #sc-btn .sc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: nt-flicker 2.4s ease-in-out infinite; } }
 
+
+/* Home page tour */
+#tour-hl { position: fixed; z-index: 1000; border: 3px solid #e3c27a; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(8,12,30,.62); pointer-events: none; transition: top .35s ease, left .35s ease, width .35s ease, height .35s ease; }
+#tour-card { position: fixed; z-index: 1001; left: 50%; transform: translateX(-50%); width: min(92vw, 30rem); background: var(--day-card, #fff); color: var(--day-ink, #1d2433); border: 2px solid #e3c27a; border-radius: 16px; padding: 1.1rem 1.2rem 1rem; box-shadow: 0 10px 30px rgba(0,0,0,.35); box-sizing: border-box; }
+#tour-card h2 { margin: 0 0 .45rem; font-size: 1.2em; }
+#tour-card p { margin: 0 0 .9rem; line-height: 1.5; }
+#tour-card .tour-n { font-size: .85em; color: var(--day-soft, #555); margin: 0 0 .3rem; font-weight: 600; }
+#tour-card .tour-btns { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+#tour-card .tour-btns button { font: inherit; font-weight: 700; min-height: 48px; padding: .5rem 1.1rem; border-radius: 12px; cursor: pointer; border: 2px solid var(--day-line, #ccc); background: transparent; color: inherit; }
+#tour-card .tour-btns .tour-next { background: #e3c27a; border-color: #e3c27a; color: #1d2433; margin-left: auto; }
+#tour-card .tour-btns .tour-x { border: none; text-decoration: underline; padding-left: .2rem; padding-right: .2rem; }
+#tour-card button:focus-visible { outline: 3px solid var(--day-accent, #2a5db0); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #tour-hl { transition: none; } }
 /* Memorial candles: yahrzeit and shiva */
 .mm-bless { margin: .2rem 0 .6rem; }
 .mm-wrap .mm-bless > * { margin: .9rem 0 !important; }
@@ -808,6 +821,7 @@ audio[controls] { min-height: 48px; }
       <p>Numbering Our Days is a free offering by Meyer ben Leah. There is nothing to sign up for and nothing to buy, and everyone is welcome, whatever their background. The practices are drawn from Holo-Judaic Practice, and the songs, images, and videos are original works: contemporary expressions rooted in the Judaic tradition, carrying its psalms, blessings, and prayers into new song and image. New practices, songs, and guidance are added as they are made. It is a living work, tended as long as its author is able, and made to remain freely available beyond that.</p>
       <p>Meyer ben Leah is a contemplative and lived inquiry artist, a transpersonal psychologist, and a Kohen, of the priestly lineage. He holds a doctorate in transpersonal psychology and doctoral certification in spiritual guidance, completed a supervised clinical internship guiding individuals and groups, published seminal research on the experience of Divine guidance across cultures and traditions, and developed Holo-Judaic Practice, the practice at the heart of Numbering Our Days, for personal and collective healing, growth, resiliency building and transformation in a form that could speak across the full spectrum of observant and secular Judaic experience.</p>
       <button type="button" class="install-open" id="install-open">Keep Numbering Our Days on your device &rarr;</button>
+      <button type="button" class="install-open" data-tour>Take a short tour of the home page &rarr;</button>
       <p>Numbering Our Days may be freely shared, copied, and hosted again by anyone, now and in the years to come, with credit to Meyer ben Leah. It is a gift, and it may not be sold. (Creative Commons BY-NC 4.0)</p>
       <p>Nothing is collected here. There are no accounts and no tracking. Your city, the names you remember, and your tzedakah stay only on your own device.</p>
     </section>
@@ -827,6 +841,7 @@ audio[controls] { min-height: 48px; }
       <p class="tr-day">Shevirat haKelim, Tikkun haOlam</p>
       <p class="en-day">The vessels shattered; the work of repair began.</p>
     </div>
+    <p style="text-align:center;margin:-.4rem 0 1.4rem"><button type="button" class="install-open" data-tour>Take a short tour of the home page &rarr;</button></p>
 
     <p class="en-day">This practice was born from shattering. After the recent reemergence of an ancient darkness that has haunted us all for generations, something broke open in me that I did not know could break. I was homebound by illness, living with limited means, beyond the reach of a congregation and of the books and sacred objects that fuller practice assumes. Night after night I was haunted by nightmares.</p>
     <p class="en-day">So I let those limits become the design. I needed a practice that fit the life I was actually living: nothing held in the hands, everything held in the body, the breath, and memory. As that practice took shape in me, the nightmares stopped. This offering begins where I had to begin.</p>
@@ -5413,6 +5428,83 @@ function makeCandles() {
 
 
 document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[data-sacred]"); if (!a) return; e.preventDefault(); const b = document.getElementById(a.dataset.sacred); if (b) b.click(); });
+
+/* A gentle tour of the home page */
+(function () {
+  const STEPS = [
+    {sel: "#nt-btn", t: "The Eternal Light", x: "The Ner Tamid glows quietly at the top of the page, and brighter through the night. Tap it to open its teaching."},
+    {sel: "#mz-btn", t: "The mezuzah", x: "At the doorway of the app. Tap it to open the Shema, and pause at the threshold."},
+    {sel: ".size", t: "Larger words, day or night", x: "A− and A+ make the words smaller or larger. The half circle chooses day or night colors, or lets them follow the sun."},
+    {sel: ".lamps", t: "Candles in their time", x: "Beside the Eternal Light, other lights appear when they are lit: the Shabbat candles, the Havdalah candle, and the yahrzeit and shiva candles."},
+    {sel: "#now-strip", t: "Right now in the Cycles of Sacred Time", x: "This strip turns slowly through the eight cycles, showing one at a time. Tapping it does not open the cycle you see. It opens the full view of all eight cycles at this moment. Here is what you will find."},
+    {sel: "#now-card", open: true, t: "The full view", x: "All eight cycles at this moment: the hour, the day, the week, the moon, the year and more. Tap any line to open its practice. Tap \u201cShow less\u201d to fold it closed again."},
+    {sel: "#now-change", t: "Your place", x: "The times follow the sun where you live: sunset, Shabbat, the moon. Tap \u201cChange place\u201d to choose the nearest city."},
+    {sel: ".begin-card", t: "Begin here", x: "How this practice came to be, how the cycles fit together, and gentle places to start."},
+    {sel: ".room-grid", t: "The four rooms", x: "Sacred Time for practice, Sacred Media for song and image, Living Wisdom for reflection, and the Wisdom Circle for practicing with others. That is the whole home page. Wherever you begin, the practice for this hour is close at hand."}
+  ];
+  let i = 0, hl = null, card = null, opened = false, prevFocus = null, adjusted = false;
+  const reduce = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vis = el => el && el.offsetParent !== null && el.getBoundingClientRect().width > 0;
+  function place() {
+    const s = STEPS[i], el = document.querySelector(s.sel); if (!el || !hl) return;
+    const r = el.getBoundingClientRect(), pad = 6, vh = window.innerHeight;
+    hl.style.top = (r.top - pad) + "px"; hl.style.left = (r.left - pad) + "px"; hl.style.width = (r.width + pad * 2) + "px"; hl.style.height = (r.height + pad * 2) + "px";
+    const ch = card.offsetHeight, below = vh - r.bottom, gap = 14;
+    const fitsBelow = below >= ch + gap + 8, fitsAbove = r.top - ch - gap >= 8;
+    if (!fitsBelow && !fitsAbove && !adjusted && r.height < vh - ch - 120) { adjusted = true; window.scrollBy(0, r.top - 76); return place(); }
+    let top = fitsBelow ? r.bottom + gap : fitsAbove ? r.top - ch - gap : Math.max(8, vh - ch - 8);
+    card.style.top = top + "px";
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(STEPS.length - 1, n)); adjusted = false;
+    const s = STEPS[i];
+    if (s.open) { const more = document.getElementById("now-more"), tg = document.getElementById("now-toggle"); if (more && more.hidden && tg) { tg.click(); opened = true; } }
+    let el = document.querySelector(s.sel);
+    if (!vis(el)) { if (i < STEPS.length - 1 && n >= i) return show(i + 1); }
+    card.querySelector(".tour-n").textContent = (i + 1) + " of " + STEPS.length;
+    card.querySelector("h2").textContent = s.t; card.querySelector(".tour-x-t").textContent = s.x;
+    card.querySelector(".tour-back").hidden = i === 0;
+    card.querySelector(".tour-next").textContent = i === STEPS.length - 1 ? "Begin" : "Next";
+    const r = el.getBoundingClientRect(), vh = window.innerHeight;
+    const target = s.sel === "#now-card" ? "start" : "center";
+    if (r.top < 70 || r.bottom > vh * .55) el.scrollIntoView({behavior: reduce() ? "auto" : "smooth", block: target});
+    place(); setTimeout(place, 380); setTimeout(place, 750); setTimeout(place, 1200);
+    card.querySelector(".tour-next").focus({preventScroll: true});
+  }
+  function end() {
+    if (hl) hl.remove(); if (card) card.remove(); hl = card = null;
+    if (opened) { const more = document.getElementById("now-more"), tg = document.getElementById("now-toggle"); if (more && !more.hidden && tg) tg.click(); opened = false; }
+    window.removeEventListener("resize", place); window.removeEventListener("scroll", place, true); document.removeEventListener("keydown", key, true);
+    try { localStorage.setItem("nod-toured", "1"); } catch (e) {}
+    window.scrollTo({top: 0, behavior: reduce() ? "auto" : "smooth"});
+    if (prevFocus && prevFocus.focus) try { prevFocus.focus({preventScroll: true}); } catch (e) {}
+  }
+  function key(e) {
+    if (!card) return;
+    if (e.key === "Escape") { e.preventDefault(); end(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
+  }
+  function next() { if (i >= STEPS.length - 1) end(); else show(i + 1); }
+  function start() {
+    if (card) return;
+    prevFocus = document.activeElement;
+    hl = document.createElement("div"); hl.id = "tour-hl"; hl.setAttribute("aria-hidden", "true");
+    card = document.createElement("div"); card.id = "tour-card"; card.setAttribute("role", "dialog"); card.setAttribute("aria-modal", "true"); card.setAttribute("aria-labelledby", "tour-h");
+    card.innerHTML = '<p class="tour-n"></p><h2 id="tour-h"></h2><p class="tour-x-t" aria-live="polite"></p><div class="tour-btns"><button type="button" class="tour-x">Close the tour</button><button type="button" class="tour-back">Back</button><button type="button" class="tour-next">Next</button></div>';
+    document.body.append(hl, card);
+    card.querySelector(".tour-x").addEventListener("click", end);
+    card.querySelector(".tour-back").addEventListener("click", () => show(i - 1));
+    card.querySelector(".tour-next").addEventListener("click", next);
+    window.addEventListener("resize", place); window.addEventListener("scroll", place, true); document.addEventListener("keydown", key, true);
+    show(0);
+  }
+  window.startTour = function () {
+    const home = document.getElementById("view-home");
+    if (home && home.hidden) { location.hash = ""; setTimeout(start, 600); } else start();
+  };
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tour]"); if (!b) return; e.preventDefault(); window.startTour(); });
+})();
 function memorialLit(now) {
   now = +(now || new Date()); let a = [];
   try { a = JSON.parse(localStorage.getItem("nod-memorial-lit") || "[]"); } catch (e) {}
