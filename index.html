@@ -5419,10 +5419,12 @@ document.getElementById('fn-copy').addEventListener('click',async()=>{try{await 
     if(v.getAttribute("src")!==src){ v.setAttribute("poster","media/living-wisdom-"+k+"-poster.jpg"); v.setAttribute("src",src); } }
   pick(); addEventListener("resize",pick);
   function go(){ pick(); const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
-  b.addEventListener("click",()=>{ go(); v.focus({preventScroll:true}); });
+  const again=label.replace("Watch the introduction","Watch it again");
+  b.addEventListener("click",()=>{ if(!v.paused){ v.pause(); return; } if(v.ended) v.currentTime=0; go(); v.focus({preventScroll:true}); });
   v.addEventListener("click",()=>{ if(!v.controls) go(); });
-  v.addEventListener("play",()=>{ b.hidden=true; v.controls=true; });
-  v.addEventListener("ended",()=>{ b.innerHTML=label.replace("Watch the introduction","Watch it again"); b.hidden=false; v.controls=false; v.load(); });
+  v.addEventListener("play",()=>{ v.controls=true; b.innerHTML="&#10074;&#10074;&#xFE0E; Pause"; });
+  v.addEventListener("pause",()=>{ if(!v.ended) b.innerHTML="&#9654;&#xFE0E; Continue"; });
+  v.addEventListener("ended",()=>{ b.innerHTML=again; v.controls=false; });
   addEventListener("hashchange",()=>setTimeout(()=>{ if(view.hidden && !v.paused) v.pause(); },50));
 })();
 
