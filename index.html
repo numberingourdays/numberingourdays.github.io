@@ -548,26 +548,6 @@ body.has-return { padding-bottom: 6rem; }
 .go-night { color: var(--night-accent); font-weight: 700; text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; }
 @media (prefers-reduced-motion: reduce) { body { transition: none; } }
 
-.lwfig { margin: 1.2rem 0 1.4rem; max-width: 36rem; position:relative; }
-.lwfig svg { display:block; width:100%; height:auto; }
-.lwfig a { cursor:pointer; outline:none; }
-.lwfig .cone { transition: fill-opacity .3s; }
-.lwfig a:hover .cone, .lwfig a.on .cone, .lwfig a:focus-visible .cone { fill-opacity:.32; }
-.lwfig .ring { fill:none; stroke:#2F4F7F; stroke-width:1.4; stroke-opacity:.55; transition: stroke-width .3s, stroke-opacity .3s; }
-.lwfig .hit { fill:none; stroke:transparent; stroke-width:16; pointer-events:stroke; }
-.lwfig a:hover .ring, .lwfig a.on .ring, .lwfig a:focus-visible .ring { stroke-width:3; stroke-opacity:.95; }
-.lwfig .core { fill:#E3B35C; stroke:#8a6420; stroke-width:1; transition: r .3s; }
-.lwfig a.on .core, .lwfig a:hover .core { r: 9; }
-.lwfig .pulse, .lwfig .flow, .lwfig .spiral, .lwfig .lab { pointer-events:none; }
-.lwfig .zl { font: 600 22px var(--font-body); fill: var(--day-ink); stroke: var(--day-bg); stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; opacity: 0; transition: opacity .7s; pointer-events:none; }
-.lwfig .zl.on { opacity: 1; }
-.lwfig .lab { font: 15px var(--font-body); fill: var(--day-soft); }
-.lwfig .spiral { fill:none; stroke:#4E5A68; stroke-width:1.3; stroke-linecap:round; }
-.lwfig .spiral.back { stroke-dasharray:3 5; stroke-opacity:.5; }
-.lwfig .flow { fill:none; stroke:#E3B35C; stroke-width:2.4; stroke-linecap:round; opacity:0; }
-.lwfig .pulse { fill:none; stroke:#E3B35C; stroke-width:1.5; opacity:0; transform-box: fill-box; transform-origin: center; }
-#lwfig-cap { margin-top:.7rem; min-height:4.6em; line-height:1.55; }
-#lwfig-cap a { display:inline; min-height:0; }
 .lwfig-play { margin-top:.4rem; background:none; border:1px solid var(--day-line); border-radius:999px; padding:.35rem 1rem; font:inherit; font-size:.95rem; color:var(--day-accent); cursor:pointer; }
 .fnfig{margin:1.2rem 0 1.4rem;max-width:36rem}
 .fnfig svg{display:block;width:100%;height:auto}
@@ -587,16 +567,16 @@ body.dusk .fn-day{fill:#9DB4DE}body.dusk .fn-rest{stroke:#9DB4DE}
 .fn-mark{display:flex;gap:.7rem;align-items:baseline;background:var(--day-card);border:2px solid #E3B35C;border-radius:12px;padding:.8rem 1rem;margin:0 0 1.4rem;font-size:.95em}
 .card-day .fn-mark{margin:0}
 .fn-dot{flex:none;width:.8em;height:.8em;border-radius:50%;background:#E3B35C;border:1px solid #8a6420}
-.lwfig .thread{fill:none;stroke:#C98F2E;stroke-width:4;stroke-linecap:round;opacity:0;transition:opacity .5s;pointer-events:none}
-.lwfig a:hover .thread,.lwfig a.on .thread,.lwfig a:focus-visible .thread{opacity:.95}
+.lwvid { margin:1.2rem 0 1.4rem; max-width:36rem; }
+.lwvid video { display:block; width:100%; height:auto; border-radius:14px; background:#0f1426; }
+.lwvid-play { margin-top:.8rem; width:100%; min-height:56px; padding:.7rem 1.1rem; font:inherit; font-weight:700; border:2px solid var(--day-accent); border-radius:14px; background:var(--day-card); color:var(--day-accent); cursor:pointer; }
+.lwvid-play span { font-weight:400; margin-left:.4em; white-space:nowrap; }
+.lwvid-play:focus-visible { outline:3px solid var(--day-accent); outline-offset:2px; }
+.lwvid video:not([controls]) { cursor:pointer; }
+.lwvid-play[hidden] { display:none; }
 .lwfig-play:focus-visible { outline:3px solid var(--day-accent); }
 @media (prefers-reduced-motion: no-preference) {
-  .lwfig .flow { opacity:.85; stroke-dasharray: 34 966; animation: lwflow 14s linear infinite; }
-  .lwfig .pulse { animation: lwpulse 5s ease-out infinite; }
-  .lwfig .pulse.p2 { animation-delay: 2.5s; }
 }
-@keyframes lwflow { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
-@keyframes lwpulse { 0% { transform: scale(.15); opacity:.9; } 100% { transform: scale(3.1); opacity:0; } }
 
 .wcfig { margin: 1.2rem 0 1.4rem; max-width: 34rem; position:relative; }
 .wcfig svg { display:block; width:100%; height:auto; }
@@ -635,9 +615,6 @@ body.dusk .guided, body.dusk .lib.lib-guided { background: #2A2416; }
 body.dusk .wheel-full { background: #121A2B; }
 body.dusk .pk-chips button[aria-checked="true"], body.dusk .pk-chips button[aria-pressed="true"] { background: #3A3020; }
 
-body.dusk .lwfig .ring { stroke: #9DB4DE; }
-body.dusk .lwfig .spiral { stroke: #B9B3A6; }
-body.dusk .lwfig .cone[fill="#2F4F7F"] { fill: #9DB4DE; }
 body.dusk .wcfig .wc-dot { fill: #9DB4DE; }
 body.dusk .wcfig .wc-wave { stroke: #9DB4DE; }
 body:not(.at-home) #theme-btn { display: none; }
@@ -1745,27 +1722,13 @@ audio[controls] { min-height: 48px; }
   <main id="view-journal" class="view" hidden>
     <p class="kicker-day">Numbering Our Days</p>
     <h1>Living Wisdom</h1>
-    <figure class="lwfig">
-      <svg viewBox="0 0 520 440" role="img" aria-label="The shape of a life: the past below, the future above, and the present at the center with widening circles, a spiral moving through all of it. Each part opens its practices."><g transform="translate(60 0)">
-        <a href="#lw-ahead" data-k="ahead" aria-label="Looking ahead, the future"><polygon class="cone" points="110,50 290,50 200,220" fill="#2F4F7F" fill-opacity=".16"/></a>
-        <a href="#lw-back" data-k="back" aria-label="Looking back, the past"><polygon class="cone" points="110,390 290,390 200,220" fill="#B08A4F" fill-opacity=".18"/></a>
-        <path class="spiral back" d="M300 340 Q200 290 100 300 M300 260 Q200 210 100 220 M300 180 Q200 130 100 140 M300 100 Q200 50 100 60"/>
-        <a href="#lw-share" data-k="share" aria-label="Keeping and sharing, the outer circle"><ellipse class="ring" cx="200" cy="220" rx="170" ry="34"/><ellipse class="hit" cx="200" cy="220" rx="170" ry="34"/></a>
-        <a href="#lw-hurt" data-k="hurt" aria-label="Holding what hurts, the middle circle"><ellipse class="ring" cx="200" cy="220" rx="112" ry="22"/><ellipse class="hit" cx="200" cy="220" rx="112" ry="22"/></a>
-        <a href="#lw-begin" data-k="begin" aria-label="Before you begin, the inner circle"><ellipse class="ring" cx="200" cy="220" rx="58" ry="12"/><ellipse class="hit" cx="200" cy="220" rx="58" ry="12"/></a>
-        <ellipse class="pulse" cx="200" cy="220" rx="56" ry="11"/><ellipse class="pulse p2" cx="200" cy="220" rx="56" ry="11"/>
-        <path class="spiral front" d="M100 380 Q200 390 300 340 M100 300 Q200 310 300 260 M100 220 Q200 230 300 180 M100 140 Q200 150 300 100"/><path class="flow" pathLength="1000" d="M100 380 Q200 390 300 340 Q200 290 100 300 Q200 310 300 260 Q200 210 100 220 Q200 230 300 180 Q200 130 100 140 Q200 150 300 100 Q200 50 100 60"/>
-        <a href="#lw-notes" data-k="notes" aria-label="Field notes of my life, the daily practice, the spiral"><path class="thread" d="M100 380 Q200 390 300 340 M100 300 Q200 310 300 260 M100 220 Q200 230 300 180 M100 140 Q200 150 300 100"/><path class="hit" style="stroke-width:14" d="M100 380 Q200 390 300 340 M100 300 Q200 310 300 260 M100 220 Q200 230 300 180 M100 140 Q200 150 300 100"/></a>
-        <a href="#lw-here" data-k="here" aria-label="Standing here, the present"><circle cx="200" cy="220" r="16" fill="transparent"/><circle class="core" cx="200" cy="220" r="6"/></a>
-        
-        
-      </g><text class="zl" data-k="begin" x="236" y="176" text-anchor="end"><tspan x="236" dy="0">Before</tspan><tspan x="236" dy="25">we begin</tspan></text><text class="zl" data-k="notes" x="146" y="128" text-anchor="end"><tspan x="146" dy="0">Field notes</tspan><tspan x="146" dy="25">every day</tspan></text><text class="zl" data-k="back" x="196" y="334" text-anchor="end"><tspan x="196" dy="0">Looking back</tspan><tspan x="196" dy="25">at the past</tspan></text><text class="zl" data-k="hurt" x="352" y="276" text-anchor="start"><tspan x="352" dy="0">Holding</tspan><tspan x="352" dy="25">what hurts</tspan></text><text class="zl" data-k="here" x="330" y="190" text-anchor="start"><tspan x="330" dy="0">Being with</tspan><tspan x="330" dy="25">the present</tspan></text><text class="zl" data-k="ahead" x="338" y="92" text-anchor="start"><tspan x="338" dy="0">Looking ahead</tspan><tspan x="338" dy="25">at the future</tspan></text><text class="zl" data-k="share" x="168" y="276" text-anchor="end"><tspan x="168" dy="0">Keeping</tspan><tspan x="168" dy="25">and sharing</tspan></text></svg>
-      <figcaption id="lwfig-cap" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The figure shows the path of the journey, one step at a time.</figcaption>
-      <button type="button" class="lwfig-play" id="lwfig-play">Pause</button>
+    <figure class="lwvid">
+      <video id="lw-video" tabindex="-1" playsinline preload="none" poster="media/living-wisdom-wide-poster.jpg" src="media/living-wisdom-wide.mp4" aria-label="Living Wisdom, an introduction in three minutes, with spoken words and captions"></video>
+      <button type="button" class="lwvid-play" id="lw-video-play">&#9654;&#xFE0E; Watch the introduction <span>3 minutes</span></button>
     </figure>
     
     <p class="kavana-day">Sanctifying daily living through reflection on our own life&rsquo;s journey.</p>
-    <p class="small-day" style="margin:-.6rem 0 1.4rem">Your life is your teacher. The figure walks the journey in order: the past below, the future above, and the present at the center, radiating outward. The spiral moving through it all is your daily practice, the thread that shows you what keeps returning. The one who sees the whole figure, the witness, is you.</p>
+    <p class="small-day" style="margin:-.6rem 0 1.4rem">Your life is your teacher. The figure holds the whole journey: the past below, the future above, and the present at the center, radiating outward. The spiral moving through it all is your daily practice, the thread that shows you what keeps returning. The one who sees the whole figure, the witness, is you.</p>
     <p class="section-label">First</p>
     <div class="cyc-grid">
       <a class="cyc-tile" href="#lw-begin"><span class="cyc-n">Before we begin</span><span class="cyc-s">Ground yourself in the journey itself</span></a>
@@ -5448,29 +5411,19 @@ addEventListener('hashchange',()=>{if(location.hash.split('/')[0]==='#lw-notes')
 const note=document.getElementById('fn-copy-note'),pr=document.getElementById('fn-prompt');
 document.getElementById('fn-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pr.textContent);note.textContent='Copied. Paste it into your AI, then add your notes.'}catch(e){getSelection().selectAllChildren(pr);note.textContent='The words are selected. Copy them from here.'}})}
 
+/* Living Wisdom introduction video: upright version on upright screens */
 (function(){
-  const fig=document.querySelector(".lwfig"); if(!fig) return;
-  const cap=document.getElementById("lwfig-cap"), btn=document.getElementById("lwfig-play"), N={"begin": "Before we begin", "notes": "Field notes of my life, every day", "back": "Looking back at the past", "hurt": "Holding what hurts", "here": "Being with the present", "ahead": "Looking ahead at the future", "share": "Keeping and sharing"};
-  const ORDER=["begin","notes","back","hurt","here","ahead","share"], STEP=5500;
-  const links={}, labs={}; fig.querySelectorAll("svg a").forEach(a=>links[a.dataset.k]=a); fig.querySelectorAll(".zl").forEach(t=>labs[t.dataset.k]=t);
-  let cur=null, i=0, timer=null, playing=false;
-  function sel(k){ fig.querySelectorAll(".on").forEach(x=>x.classList.remove("on")); links[k].classList.add("on"); labs[k].classList.add("on"); cur=k; cap.textContent=N[k]; }
-  function tick(){ sel(ORDER[i]); i=(i+1)%ORDER.length; timer=setTimeout(tick, STEP); }
-  function play(){ if(playing) return; playing=true; btn.textContent="Pause"; i=0; tick(); }
-  function stop(){ playing=false; clearTimeout(timer); btn.textContent="Play the journey"; }
-  btn.addEventListener("click",()=>{ fig.dataset.touched="1"; playing?stop():play(); });
-  Object.values(links).forEach(a=>{
-    a.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse"){ stop(); sel(a.dataset.k);} });
-    a.addEventListener("focus",()=>{ if(a.matches(":focus-visible")){ stop(); sel(a.dataset.k);} });
-    a.addEventListener("click",e=>{ const was=playing; stop(); if(cur!==a.dataset.k || was){ e.preventDefault(); sel(a.dataset.k);} });
-  });
-  fig.addEventListener("pointerdown",()=>{ fig.dataset.touched="1"; });
-  const view=document.getElementById("view-journal");
-  let shown=false;
-  function check(){ if(view.hidden){ if(shown){ stop(); shown=false; delete fig.dataset.touched; fig.querySelectorAll(".on").forEach(x=>x.classList.remove("on")); cur=null; } return; }
-    if(shown) return; shown=true;
-    if(matchMedia("(prefers-reduced-motion: reduce)").matches){ sel(ORDER[0]); btn.textContent="Play the journey"; } else { cur=null; play(); } }
-  window.addEventListener("hashchange",()=>setTimeout(check,50)); check();
+  const v=document.getElementById("lw-video"), b=document.getElementById("lw-video-play"), view=document.getElementById("view-journal"); if(!v) return;
+  const label=b.innerHTML;
+  function pick(){ if(!v.paused || v.currentTime>0) return; const k=innerHeight>innerWidth?"tall":"wide", src="media/living-wisdom-"+k+".mp4";
+    if(v.getAttribute("src")!==src){ v.setAttribute("poster","media/living-wisdom-"+k+"-poster.jpg"); v.setAttribute("src",src); } }
+  pick(); addEventListener("resize",pick);
+  function go(){ pick(); const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
+  b.addEventListener("click",()=>{ go(); v.focus({preventScroll:true}); });
+  v.addEventListener("click",()=>{ if(!v.controls) go(); });
+  v.addEventListener("play",()=>{ b.hidden=true; v.controls=true; });
+  v.addEventListener("ended",()=>{ b.innerHTML=label.replace("Watch the introduction","Watch it again"); b.hidden=false; v.controls=false; v.load(); });
+  addEventListener("hashchange",()=>setTimeout(()=>{ if(view.hidden && !v.paused) v.pause(); },50));
 })();
 
 (function(){
