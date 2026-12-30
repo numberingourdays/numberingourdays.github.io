@@ -569,6 +569,26 @@ body.has-return { padding-bottom: 6rem; }
 #lwfig-cap { margin-top:.7rem; min-height:4.6em; line-height:1.55; }
 #lwfig-cap a { display:inline; min-height:0; }
 .lwfig-play { margin-top:.4rem; background:none; border:1px solid var(--day-line); border-radius:999px; padding:.35rem 1rem; font:inherit; font-size:.95rem; color:var(--day-accent); cursor:pointer; }
+.fnfig{margin:1.2rem 0 1.4rem;max-width:36rem}
+.fnfig svg{display:block;width:100%;height:auto}
+.fn-path{fill:none;stroke:var(--day-soft);stroke-width:1.2;stroke-opacity:.35;stroke-dasharray:3 5}
+.fn-day{fill:var(--day-accent)}
+.fn-rest{fill:none;stroke:var(--day-accent);stroke-width:2.2}
+.fn-gold{fill:#E3B35C;stroke:#8a6420;stroke-width:1}
+.fn-thread{fill:none;stroke:#C98F2E;stroke-width:3;stroke-linecap:round;stroke-opacity:.85}
+body.dusk .fn-day{fill:#9DB4DE}body.dusk .fn-rest{stroke:#9DB4DE}
+@keyframes fnIn{from{opacity:0}to{opacity:1}}
+@keyframes fnDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference){.fn-day,.fn-rest{animation:fnIn .5s both;animation-delay:calc(var(--i)*.13s)}
+.fn-gold{animation:fnIn 1s both;animation-delay:calc(6s + var(--g)*.35s)}
+.fn-thread{stroke-dasharray:1;animation:fnDraw 4.5s ease-in-out both;animation-delay:8s}}
+@media (prefers-reduced-motion:reduce){#fn-play{display:none}}
+.fn-note{border-left:3px solid var(--day-accent);padding:.2rem 0 .2rem .9rem;font-style:italic}
+.fn-mark{display:flex;gap:.7rem;align-items:baseline;background:var(--day-card);border:2px solid #E3B35C;border-radius:12px;padding:.8rem 1rem;margin:0 0 1.4rem;font-size:.95em}
+.card-day .fn-mark{margin:0}
+.fn-dot{flex:none;width:.8em;height:.8em;border-radius:50%;background:#E3B35C;border:1px solid #8a6420}
+.lwfig .thread{fill:none;stroke:#C98F2E;stroke-width:4;stroke-linecap:round;opacity:0;transition:opacity .5s;pointer-events:none}
+.lwfig a:hover .thread,.lwfig a.on .thread,.lwfig a:focus-visible .thread{opacity:.95}
 .lwfig-play:focus-visible { outline:3px solid var(--day-accent); }
 @media (prefers-reduced-motion: no-preference) {
   .lwfig .flow { opacity:.85; stroke-dasharray: 34 966; animation: lwflow 14s linear infinite; }
@@ -1259,6 +1279,7 @@ audio[controls] { min-height: 48px; }
       <p class="mo-seed"><strong>One breath:</strong> <em>Hineni</em> &middot; Here I am.</p>
       <p class="lw-tag" style="margin-top:.6rem">Go deeper in Living Wisdom</p>
       <a class="go-day" href="#lw-guidance">Seeking, Receiving, Following: the full practice of guidance &rarr;</a>
+      <a class="go-day" href="#lw-notes">Field notes of my life: noticing what comes, every day &rarr;</a>
     </section>
     <section class="card-day">
       <p class="lw-tag">Every month</p>
@@ -1734,18 +1755,27 @@ audio[controls] { min-height: 48px; }
         <a href="#lw-begin" data-k="begin" aria-label="Before you begin, the inner circle"><ellipse class="ring" cx="200" cy="220" rx="58" ry="12"/><ellipse class="hit" cx="200" cy="220" rx="58" ry="12"/></a>
         <ellipse class="pulse" cx="200" cy="220" rx="56" ry="11"/><ellipse class="pulse p2" cx="200" cy="220" rx="56" ry="11"/>
         <path class="spiral front" d="M100 380 Q200 390 300 340 M100 300 Q200 310 300 260 M100 220 Q200 230 300 180 M100 140 Q200 150 300 100"/><path class="flow" pathLength="1000" d="M100 380 Q200 390 300 340 Q200 290 100 300 Q200 310 300 260 Q200 210 100 220 Q200 230 300 180 Q200 130 100 140 Q200 150 300 100 Q200 50 100 60"/>
+        <a href="#lw-notes" data-k="notes" aria-label="Field notes of my life, the daily practice, the spiral"><path class="thread" d="M100 380 Q200 390 300 340 M100 300 Q200 310 300 260 M100 220 Q200 230 300 180 M100 140 Q200 150 300 100"/><path class="hit" style="stroke-width:14" d="M100 380 Q200 390 300 340 M100 300 Q200 310 300 260 M100 220 Q200 230 300 180 M100 140 Q200 150 300 100"/></a>
         <a href="#lw-here" data-k="here" aria-label="Standing here, the present"><circle cx="200" cy="220" r="16" fill="transparent"/><circle class="core" cx="200" cy="220" r="6"/></a>
         
         
-      </g><text class="zl" data-k="begin" x="236" y="176" text-anchor="end"><tspan x="236" dy="0">Before</tspan><tspan x="236" dy="25">we begin</tspan></text><text class="zl" data-k="back" x="196" y="334" text-anchor="end"><tspan x="196" dy="0">Looking back</tspan><tspan x="196" dy="25">at the past</tspan></text><text class="zl" data-k="hurt" x="352" y="276" text-anchor="start"><tspan x="352" dy="0">Holding</tspan><tspan x="352" dy="25">what hurts</tspan></text><text class="zl" data-k="here" x="330" y="190" text-anchor="start"><tspan x="330" dy="0">Being with</tspan><tspan x="330" dy="25">the present</tspan></text><text class="zl" data-k="ahead" x="338" y="92" text-anchor="start"><tspan x="338" dy="0">Looking ahead</tspan><tspan x="338" dy="25">at the future</tspan></text><text class="zl" data-k="share" x="168" y="276" text-anchor="end"><tspan x="168" dy="0">Keeping</tspan><tspan x="168" dy="25">and sharing</tspan></text></svg>
+      </g><text class="zl" data-k="begin" x="236" y="176" text-anchor="end"><tspan x="236" dy="0">Before</tspan><tspan x="236" dy="25">we begin</tspan></text><text class="zl" data-k="notes" x="146" y="128" text-anchor="end"><tspan x="146" dy="0">Field notes</tspan><tspan x="146" dy="25">every day</tspan></text><text class="zl" data-k="back" x="196" y="334" text-anchor="end"><tspan x="196" dy="0">Looking back</tspan><tspan x="196" dy="25">at the past</tspan></text><text class="zl" data-k="hurt" x="352" y="276" text-anchor="start"><tspan x="352" dy="0">Holding</tspan><tspan x="352" dy="25">what hurts</tspan></text><text class="zl" data-k="here" x="330" y="190" text-anchor="start"><tspan x="330" dy="0">Being with</tspan><tspan x="330" dy="25">the present</tspan></text><text class="zl" data-k="ahead" x="338" y="92" text-anchor="start"><tspan x="338" dy="0">Looking ahead</tspan><tspan x="338" dy="25">at the future</tspan></text><text class="zl" data-k="share" x="168" y="276" text-anchor="end"><tspan x="168" dy="0">Keeping</tspan><tspan x="168" dy="25">and sharing</tspan></text></svg>
       <figcaption id="lwfig-cap" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The figure shows the path of the journey, one step at a time.</figcaption>
       <button type="button" class="lwfig-play" id="lwfig-play">Pause</button>
     </figure>
     
     <p class="kavana-day">Sanctifying daily living through reflection on our own life&rsquo;s journey.</p>
-    <p class="small-day" style="margin:-.6rem 0 1.4rem">Your life is your teacher. The figure walks the journey in order: the past below, the future above, and the present at the center, radiating outward, with a spiral of what keeps returning moving through it all. The one who sees the whole figure, the witness, is you.</p>
+    <p class="small-day" style="margin:-.6rem 0 1.4rem">Your life is your teacher. The figure walks the journey in order: the past below, the future above, and the present at the center, radiating outward. The spiral moving through it all is your daily practice, the thread that shows you what keeps returning. The one who sees the whole figure, the witness, is you.</p>
+    <p class="section-label">First</p>
     <div class="cyc-grid">
       <a class="cyc-tile" href="#lw-begin"><span class="cyc-n">Before we begin</span><span class="cyc-s">Ground yourself in the journey itself</span></a>
+    </div>
+    <p class="section-label" style="margin-top:1.4rem">Daily Practice</p>
+    <div class="cyc-grid">
+      <a class="cyc-tile" href="#lw-notes"><span class="cyc-n">Field notes of my life</span><span class="cyc-s">A few honest lines each day, and the record of your whole journey</span></a>
+    </div>
+    <p class="section-label" style="margin-top:1.4rem">The journey</p>
+    <div class="cyc-grid">
       <a class="cyc-tile" href="#lw-back"><span class="cyc-n">Looking back at the past</span><span class="cyc-s">What has shaped you</span></a>
       <a class="cyc-tile" href="#lw-hurt"><span class="cyc-n">Holding what hurts</span><span class="cyc-s">Old pain, held once you are grounded</span></a>
       <a class="cyc-tile" href="#lw-here"><span class="cyc-n">Being with the present</span><span class="cyc-s">The season you are in, and what returns</span></a>
@@ -1770,6 +1800,97 @@ audio[controls] { min-height: 48px; }
       <li><a class="item" href="#lw-signal"><span><span class="name">Find your own signal</span><span class="sub">How your body tells you whether you are whole</span></span><span class="go">Open &rarr;</span></a></li>
     </ul>
     
+  </main>
+  <main id="view-lw-notes" class="view" hidden>
+    <p class="kicker-day">Living Wisdom &middot; Daily Practice</p>
+    <h1>Field notes of my life</h1>
+    <figure class="fnfig">
+      <svg id="fn-svg" viewBox="0 0 520 330" role="img" aria-label="A winding path of forty-two days in six weeks. Every seventh day is an open ring, for Shabbat. Here and there a day glows gold, and a thread slowly appears that joins the gold days together."></svg>
+      <button type="button" class="lwfig-play" id="fn-play">Walk it again</button>
+    </figure>
+    <p class="kavana-day">A few honest lines each day and, in time, the patterns moving through them.</p>
+    <p class="small-day lw-orient" style="margin:0 0 1rem">Part of <a class="go-day" href="#journal" style="display:inline;min-height:0">Living Wisdom</a>, practices for reflecting on your own life&rsquo;s journey. This practice stands on its own; begin anywhere.</p>
+    <section class="card-day">
+      <p class="lw-tag">Where this comes from</p>
+      <p class="en-day">As our ancestors crossed the wilderness, Moses kept a record of the way.</p>
+      <div class="prayer"><p class="he-script" lang="he" dir="rtl">וַיִּכְתֹּב מֹשֶׁה אֶת־מוֹצָאֵיהֶם לְמַסְעֵיהֶם עַל־פִּי יְיָ</p>
+      <p class="tr-day">Vayichtov Moshe et motza&rsquo;eihem l&rsquo;mas&rsquo;eihem al pi Adonai</p>
+      <p class="en-day">Moses wrote down their goings forth, journey by journey, at the word of the Eternal.</p></div>
+      <p class="small-day">Numbers 33:2</p>
+      <p class="en-day">The Torah names forty-two stopping places. A few carry a story. Most are only a name. The Baal Shem Tov taught that these same journeys are found in the life of every person, from birth to the return to Source.</p>
+      <p class="en-day">Researchers keep a record like this too. They call it field notes: short, honest lines, written close to the moment, before anyone knows what they will mean. My teacher and mentor, the anthropologist Barbara Myerhoff, taught us to turn that same attention on our own lives, to be the one living the day and also the one who notices it. It is a practice I keep every day.</p>
+    </section>
+    <section class="card-day">
+      <p class="lw-tag">Every day</p>
+      <h2>Write down the day</h2>
+      <p class="mo-cue">&rarr; Choose a time that is easy to keep: with your morning tea, or in the evening before the bedtime practice. A few minutes are enough.</p>
+      <p class="mo-cue">&rarr; Take one slow breath, and let the day come back to you.</p>
+      <p class="mo-cue">&rarr; Write or speak a few lines about whatever is there:</p>
+      <ul class="lw-q"><li>What happened?</li><li>What did I feel, in my heart and in my body?</li><li>What was going on around me?</li><li>What am I learning, or wondering about?</li></ul>
+      <p class="en-day">Describe first, and explain later. &ldquo;My chest was tight after the call&rdquo; will tell you more in a month than &ldquo;I was upset again.&rdquo;</p>
+      <p class="fn-note">Slept badly. Short with my daughter on the phone, and my chest was tight afterward. Sat by the window at four. Light on the wall. It eased.</p>
+      <p class="small-day">One person&rsquo;s day might read like that. Some days it is a single word. A missed day is only a missed day; begin again where you are.</p>
+    </section>
+    <section class="card-day">
+      <p class="lw-tag">Two ways to keep them</p>
+      <h2>Free form and focused</h2>
+      <div class="lw-way"><p class="lw-way-t">Free form &middot; When you don&rsquo;t know what to say</p><p class="en-day">Begin anyway. Write or record whatever arises, without steering it: a sound in the room, a worry, half a memory, even &ldquo;nothing is coming.&rdquo; Let it wander. What matters often shows itself along the way.</p></div>
+      <div class="lw-way"><p class="lw-way-t">Focused &middot; When an insight comes</p><p class="en-day">Record it then, wherever you are, before it slips away. Say what you saw, and what was happening when it came. A few words are enough to find your way back to it later.</p></div>
+    </section>
+    <section class="card-day">
+      <p class="lw-tag">Every week</p>
+      <h2>Look for the pattern</h2>
+      <p class="en-day">On Shabbat the notes rest, and so do you. What the week has gathered goes on working out of sight.</p>
+      <p class="mo-cue">&rarr; After Havdalah, or on Sunday, read the week slowly, as if a dear friend had handed you these pages.</p>
+      <ul class="lw-q"><li>What came more than once?</li><li>What tends to come just before it, or just after?</li><li>What surprised me?</li><li>What is trying to grow?</li></ul>
+      <p class="en-day">Once is a moment. When something has come three times, grow curious. A pattern is a question your life is asking. It is not a verdict on you.</p>
+    </section>
+    <section class="card-day">
+      <p class="lw-tag">For the week ahead</p>
+      <h2>Try one small thing</h2>
+      <p class="mo-cue">&rarr; Let the pattern suggest one small, kind experiment, small enough for a hard day. Never a vow.</p>
+      <p class="fn-note">The window at four has come up three times. This week, sit there first, and call her after.</p>
+      <p class="mo-cue">&rarr; Write down what happens. Whether it helps or not, you have learned something true.</p>
+      <p class="small-day">If a pattern has to do with your medicines, your symptoms or your treatment, bring your notes to your care team before you change anything.</p>
+    </section>
+    <section class="card-day">
+      <p class="lw-tag">As the seasons turn</p>
+      <h2>Return to what you wrote</h2>
+      <p class="en-day">Every so often, at a new moon or on your birthday, read further back. Myerhoff returned to her own old notes this way. You meet the person you were with the eyes you have now, and you may find you were learning something long before you had words for it.</p>
+      <p class="mo-cue">&rarr; Ask: what was I learning then that I could not yet see?</p>
+      <p class="en-day">If you would like a first journey with a beginning and an end, keep your notes for forty-two days: six weeks, one day for each stopping place in the wilderness.</p>
+      <p class="lw-tag" style="margin-top:.6rem">Related practices</p>
+      <a class="go-day" href="#lw-returning">The returning lesson &rarr;</a>
+      <a class="go-day" href="#lw-keep">Keep your reflections your own way &rarr;</a>
+    </section>
+    <section class="card-day">
+      <p class="lw-tag">Along the way</p>
+      <h2>The record of the whole journey</h2>
+      <p class="en-day">The other practices in Living Wisdom each leave something in your hands: a memory, a song, a dream, a question, a season named. Your field notes can hold them all in one place.</p>
+      <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>When you see this gold mark at the end of a practice, it suggests what you might write down.</span></p>
+      <p class="mo-cue">&rarr; Add a line or two, with the date and the name of the practice.</p>
+      <p class="en-day">In time, what you find looking back will sit beside what you live today, and you can see how each speaks to the other. From these pages the <a class="go-day" href="#lw-story" style="display:inline;min-height:0">story of your life</a> can grow, and the <a class="go-day" href="#lw-passing" style="display:inline;min-height:0">words you pass on</a>.</p>
+    </section>
+    <section class="card-day">
+      <p class="lw-tag">When writing is hard</p>
+      <p class="en-day">Speak your notes into your phone, or tell them to someone who will write them down. On the hardest days, lying in bed, let one moment of the day come back, and give it one word.</p>
+    </section>
+    <section class="card-day">
+      <p class="lw-tag">If you work with AI</p>
+      <h2>Practicing with an AI partner</h2>
+      <p class="en-day">An AI partner can read many days at once and show you what keeps returning. You bring what it cannot: the felt sense of what is true, and the choice of what to do with it. Let it hold the map while you walk the ground.</p>
+      <p class="mo-cue">&rarr; Read the week yourself first, and notice what you see.</p>
+      <p class="mo-cue">&rarr; Then copy these words into an AI you already use, and add your notes beneath them:</p>
+      <p class="lw-prompt" id="fn-prompt">I keep field notes on my life, and I would like you to be my partner in reading them. My notes are below. First, reflect back what you hear in a few words. Then show me what comes up more than once, using my own words, and what tends to come before or after it. Offer each pattern as a question, not a conclusion. If there is no clear pattern yet, say so. Tell me if you see something I may be missing, even if it differs from how I see it. Ask me only one question at a time, and leave the meaning and the choices to me. Please don&rsquo;t diagnose me. You are not a therapist or a doctor; if I seem to be struggling, remind me to reach out to someone I trust.</p>
+      <button type="button" class="big jr-save" id="fn-copy">Copy these words</button>
+      <p class="small-day" id="fn-copy-note" aria-live="polite"></p>
+      <p class="mo-cue">&rarr; Test what it offers against your own life. Keep what rings true, and let the rest go.</p>
+      <p class="mo-cue">&rarr; Write down what the conversation stirred. That is a field note too.</p>
+      <p class="small-day">Your notes are private, and what you paste into an AI leaves your hands. Share only what you are comfortable sharing, and leave out other people&rsquo;s names.</p>
+    </section>
+    <p class="mo-seed"><strong>One breath:</strong> <em>Yom l&rsquo;yom yabia omer</em> &middot; Day speaks to day. <span class="small-day">(Psalm 19:3)</span></p>
+    <p class="small-day" style="margin-top:1.2rem">Not every day has a lesson, and not every pain has to become one. If your notes keep circling the same hurt and grow heavier, set them down and reach out to someone you trust or to your care team. <a class="go-day" href="#lw-hurt" style="display:inline;min-height:0">Holding what hurts</a> is there too.</p>
+    <a class="go-day" href="#lw-door" style="margin-top:1.2rem">Next: Looking back, the wisdom of one experience &rarr;</a>
   </main>
   <main id="view-lw-back" class="view" hidden>
     <p class="kicker-day">Living Wisdom</p>
@@ -1848,6 +1969,7 @@ audio[controls] { min-height: 48px; }
       <p class="mo-cue">&rarr; Tonight before sleep, like the woman in Venice, go over one story of your life, in case someone should ever ask.</p>
       <p class="en-day">Here, someone is asking.</p>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: the room you opened, and the story that was waiting there.</span></p>
     <a class="go-day" href="#lw-place" style="margin-top:1.2rem">Next: The Name and the Place &rarr;</a>
   </main>
   <main id="view-lw-place" class="view" hidden>
@@ -1884,6 +2006,7 @@ audio[controls] { min-height: 48px; }
         <p class="en-day">Ask yourself: <em>Which experience of my life wants my attention first?</em> Let one memory come, gentle or hard. Sit with it for a few breaths. Then ask:</p>
         <ul class="lw-q"><li>What did this experience teach me?</li><li>What do I understand now that I could not have understood before it?</li><li>If it holds a blessing, what is it?</li></ul>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: the memory that came, and what it taught you, in a line or two.</span></p>
     <a class="go-day" href="#lw-seasons" style="margin-top:1.2rem">Next: Seasons of a life &rarr;</a>
   </main>
   <main id="view-lw-seasons" class="view" hidden>
@@ -1894,6 +2017,7 @@ audio[controls] { min-height: 48px; }
         <p class="en-day">Look at a whole period of your life, with all its ups and downs, rather than one moment. Some lessons live not in a single event but in the pattern of many.</p>
         <ul class="lw-q"><li>What was this season of my life about?</li><li>What did its ups and downs teach me together?</li><li>What did I carry out of it into the next season?</li></ul>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: a name for that season of your life, and what you carried out of it.</span></p>
     <a class="go-day" href="#lw-songs" style="margin-top:1.2rem">Next: Songs of my life &rarr;</a>
   </main>
   <main id="view-lw-songs" class="view" hidden>
@@ -1909,6 +2033,7 @@ audio[controls] { min-height: 48px; }
         <p class="lw-tag" style="margin-top:.6rem">Related</p>
         <a class="go-day" href="#library">Sacred Media &rarr;</a>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: the song that calls to you now, and what it gives you. Your whole playlist can live there too.</span></p>
     <a class="go-day" href="#lw-sayings" style="margin-top:1.2rem">Next: Sayings of my life &rarr;</a>
   </main>
   <main id="view-lw-hold" class="view" hidden>
@@ -1925,6 +2050,7 @@ audio[controls] { min-height: 48px; }
 <p style="margin-top:.5em"><a class="go-day" href="#bedtime/before-song" style="display:inline;min-height:0">The bedtime practice &rarr;</a> &nbsp; <a class="go-day" href="#ls-loss" style="display:inline;min-height:0">At the time of a loss &rarr;</a></p></div>
       <div class="lw-way"><p class="lw-way-t">The broken heart &middot; Broken open, not broken down</p><p class="small-day">The Kotzker Rebbe taught that there is nothing more whole than a broken heart. My heart, broken, is already whole.</p></div>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>Your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a> can hold the words, if words come and want a place to rest. Grief does not have to be written down.</span></p>
     <p class="small-day" style="margin-top:1.2rem">These reflections are for meaning-making, not therapy. If something you remember brings up distress that feels hard to hold, set it down, ground yourself, and reach out to someone you trust or to your care team.</p>
     <a class="go-day" href="#lw-thread" style="margin-top:1.2rem">Next: Tracing a thread &rarr;</a>
   </main>
@@ -1936,6 +2062,7 @@ audio[controls] { min-height: 48px; }
         <p class="en-day">Choose a hard time in your life. Then trace forward from it: what good things came afterward? People you met, places you went, strengths you found. Ask whether those good things could have happened if the hard time had not, or whether your life would have taken a different path.</p>
         <p class="small-day">Go gently. If a memory is too heavy to hold today, set it down. It will wait.</p>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: if it feels right, one good thing that came afterward. It can wait for another day.</span></p>
     <p class="small-day" style="margin-top:1.2rem">These reflections are for meaning-making, not therapy. If something you remember brings up distress that feels hard to hold, set it down, ground yourself, and reach out to someone you trust or to your care team.</p>
   </main>
   <main id="view-lw-keep" class="view" hidden>
@@ -1951,7 +2078,8 @@ audio[controls] { min-height: 48px; }
       </ul>
       <p class="small-day">Your story belongs to you. Share it only if and when you choose: read aloud in a <a class="go-day" href="#circle" style="display:inline;min-height:0">Wisdom Circle</a>, give a copy to someone you love, or gather your reflections into an ethical will (<em>tzava&rsquo;ah</em>), the old Jewish custom of writing down the values and blessings you hope to pass on.</p>
     </section>
-    <a class="go-day" href="#lw-ai" style="margin-top:1.2rem">Next: If you’d like an AI companion &rarr;</a>
+    <a class="go-day" href="#lw-notes" style="margin-top:1.2rem">Related practice: Field notes of my life, a few lines every day &rarr;</a>
+    <a class="go-day" href="#lw-ai" style="margin-top:.4rem">Next: If you’d like an AI companion &rarr;</a>
   </main>
   <main id="view-lw-ai" class="view" hidden>
     <p class="kicker-day">Living Wisdom &middot; Keeping and sharing</p>
@@ -1962,6 +2090,9 @@ audio[controls] { min-height: 48px; }
       <p class="lw-prompt" id="lw-prompt">Please be a gentle companion as I reflect on my life. Listen closely, reflect back what you hear in a few words, and ask me only one question at a time. Mirror what I say rather than analyzing me or explaining my experience. Don&rsquo;t give advice unless I ask, and don&rsquo;t rush to find a lesson. I may explore an experience as something that taught me, something I simply grieve, or something that broke my heart open. You are not a therapist; if I seem to be struggling, remind me to reach out to someone I trust. If I describe guidance or a message I have received, help me test it gently: does it invite or command, does it leave peace or fear, and have I brought it to someone I trust? Let&rsquo;s begin with a memory I&rsquo;d like to sit with.</p>
       <button type="button" class="big jr-save" id="lw-copy">Copy these words</button>
       <p class="small-day" id="lw-copy-note" aria-live="polite"></p>
+      <p class="lw-tag">Related practice</p>
+      <a class="go-day" href="#lw-notes">Field notes of my life &rarr;</a>
+      <p class="small-day">It has its own words for reading a week of daily notes with an AI partner.</p>
     </section>
   </main>
   <main id="view-lw-signal" class="view" hidden>
@@ -1976,8 +2107,9 @@ audio[controls] { min-height: 48px; }
       <p class="mo-cue">&rarr; Recall a moment when you felt scattered or overwhelmed. What was the first sign?</p>
       <p class="en-day">Name your signal in a word or two. When it appears, in your day or as you open a memory, let it be your cue to pause: one breath, <em>Hashem</em>, &ldquo;the Name (of the Nameless),&rdquo; on the exhale, and feel your feet on the ground.</p>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: your two signs, each in a word or two: how your body tells you that you are whole, and how it tells you that you are not. You will meet them again in your notes.</span></p>
     <p class="mo-seed" style="margin:1.4rem 0 0"><strong>One breath:</strong> <em>Hashem</em> on the exhale, and feel your feet.</p>
-    <a class="go-day" href="#lw-door" style="margin-top:1.2rem">Next: Looking back, the wisdom of one experience &rarr;</a>
+    <a class="go-day" href="#lw-notes" style="margin-top:1.2rem">Next: Field notes of my life, the daily practice &rarr;</a>
   </main>
   <main id="view-lw-sayings" class="view" hidden>
     <p class="kicker-day">Living Wisdom &middot; Looking back at the past</p>
@@ -1991,6 +2123,7 @@ audio[controls] { min-height: 48px; }
       <p class="en-day">A saying held this way becomes a one-breath practice of your own: short enough to carry anywhere, and true because you lived it.</p>
       <p class="small-day">The anthropologist Barbara Myerhoff carried her grandmother Sofie&rsquo;s stories all her life. Your sayings may become part of what you pass on, in an <a class="go-day" href="#lw-passing" style="display:inline;min-height:0">ethical will</a> or a <a class="go-day" href="#circle" style="display:inline;min-height:0">Wisdom Circle</a>.</p>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: the words you chose for this season, who gave them to you, and when.</span></p>
     <a class="go-day" href="#lw-keep" style="margin-top:1.2rem">Related practice: Keep what you find, your own way &rarr;</a>
   </main>
   <main id="view-lw-story" class="view" hidden>
@@ -2014,6 +2147,7 @@ audio[controls] { min-height: 48px; }
       <a class="go-day" href="#unseenhand">The Unseen Hand &rarr;</a>
       <p class="small-day">Joseph, the Maccabees, and us: a descent into darkness, faithful action without any promise, and a recognition, looking back, of what was carrying it all.</p>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: your chapter titles, and any turn in the road that looks different from here.</span></p>
     <p class="mo-seed" style="margin:1.4rem 0 0"><strong>One breath:</strong> <em>Hineinu b&rsquo;yadecha</em> &middot; Here we are, in Your hand.</p>
     <p class="small-day" style="margin-top:1.2rem">Not every chapter has to be redeemed. If a part of your story is too heavy to tell, leave it untold for now. <a class="go-day" href="#lw-hurt" style="display:inline;min-height:0">Holding what hurts</a> is there for it.</p>
     <a class="go-day" href="#lw-guidance" style="margin-top:1.2rem">Next: Seeking, Receiving, Following &middot; what you find looking back can teach you to listen now &rarr;</a>
@@ -2041,6 +2175,7 @@ audio[controls] { min-height: 48px; }
       <a class="go-day" href="#thisnow">This Now &middot; In Habiting &rarr;</a>
       <p class="small-day">Mistaking a season of rest for being stuck causes much needless suffering. Let the season be what it is.</p>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: the season you are in, and today&rsquo;s date. One day you will look back and see where it turned.</span></p>
     <a class="go-day" href="#lw-returning" style="margin-top:1.2rem">Next: The returning lesson &rarr;</a>
   </main>
   <main id="view-lw-returning" class="view" hidden>
@@ -2056,8 +2191,11 @@ audio[controls] { min-height: 48px; }
       <p class="en-day">The Torah is read this way. Each year the same words return, and each year a different person meets them. On Simchat Torah the last words flow into the first in a single breath.</p>
       <p class="lw-tag" style="margin-top:.6rem">Related song</p>
       <a class="go-day" href="#inbeginning">In Beginning, the song of Simchat Torah &rarr;</a>
+      <p class="lw-tag">Related practice</p>
+      <a class="go-day" href="#lw-notes">Field notes of my life &rarr;</a>
       <p class="small-day">If a returning pattern is painful or frightening, bring it to someone you trust.</p>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: what has come back, and what you have now to meet it. If it returns again, these words will be waiting for you.</span></p>
     <a class="go-day" href="#lw-complete" style="margin-top:1.2rem">Next: Completing from within &rarr;</a>
   </main>
   <main id="view-lw-complete" class="view" hidden>
@@ -2073,6 +2211,7 @@ audio[controls] { min-height: 48px; }
       <p class="mo-cue">&rarr; If you have, say inwardly: <em>it is complete within me</em>. If not, ask what one small act would complete it within.</p>
       <p class="en-day">What is complete within can be let go, given away, or left to breathe, unfinished on purpose.</p>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: what is complete within you, and what you are ready to let go.</span></p>
     <a class="go-day" href="#lw-passing" style="margin-top:1.2rem">Next: Passing it on, an ethical will &rarr;</a>
   </main>
   <main id="view-lw-guidance" class="view" hidden>
@@ -2109,7 +2248,7 @@ audio[controls] { min-height: 48px; }
       <p class="en-day">A sound of thin silence.</p></div>
       <p class="small-day">1 Kings 19:12, where Elijah finds the Presence not in the wind, the earthquake or the fire, but in the stillness after them.</p>
       <p class="mo-cue">&rarr; Carry the question lightly through the week, as you would carry a seed in your pocket.</p>
-      <p class="mo-cue">&rarr; Notice what arrives, and note it your own way.</p>
+      <p class="mo-cue">&rarr; Notice what arrives, and put it in your field notes.</p>
       <p class="mo-cue">&rarr; On Shabbat, set the question down completely. At Havdalah, ask what has come.</p>
     </section>
     <section class="card-day">
@@ -2130,6 +2269,7 @@ audio[controls] { min-height: 48px; }
       <p class="lw-tag">The circle turns</p>
       <p class="en-day">What you learn by following becomes your next seeking. Over a life, this circle is how a heart of wisdom grows. It is a relationship that deepens with every turn, not a technique to master.</p>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: your question, and the day you asked it. Then whatever arrives, the small act you chose, and what came of it. Guidance is often easiest to recognize when you read back.</span></p>
     <p class="mo-seed" style="margin:1.4rem 0 0"><strong>One breath:</strong> <em>Bakshu fanai</em> &middot; Seek My face.</p>
     <p class="small-day" style="margin-top:1.2rem">Guidance practices are for discernment and growth, not for urgent decisions about health or safety. If you hear commands that frighten you, or feel pressed to act against your wellbeing or anyone else&rsquo;s, set the practice down and reach out to someone you trust or to your care team.</p>
     <a class="go-day" href="#lw-dreams" style="margin-top:1.2rem">Next: Listening to dreams &rarr;</a>
@@ -2163,6 +2303,7 @@ audio[controls] { min-height: 48px; }
       <p class="en-day">You can do the same with one person who loves you. Ask them to imagine the dream were their own, and to tell you, from that place, what it might be showing them. Then let them close with the old words: <em>Tov hu, v&rsquo;tov yihyeh</em>.</p>
       <p class="en-day">A frightening dream is not a prophecy.</p>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>For your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a>: the image and the feeling, just as they came, before you look for a meaning.</span></p>
     <p class="small-day" style="margin-top:1rem"><a class="go-day" href="#month-kislev" style="display:inline;min-height:0">Kislev</a>, the month the Torah reads the dreams of Jacob and Joseph, is this practice&rsquo;s natural season. It is welcome on any night.</p>
     <p class="mo-seed" style="margin:1.4rem 0 0"><strong>One breath:</strong> <em>Ani shelach, vachalomotai shelach</em> &middot; I am Yours, and my dreams are Yours.</p>
     <p class="small-day" style="margin-top:1.2rem">Nothing here asks you to go looking for difficult dreams. If nightmares come often or carry old pain, set this practice aside and talk with someone you trust or your care team. <a class="go-day" href="#lw-hurt" style="display:inline;min-height:0">Holding what hurts</a> is there too.</p>
@@ -2191,6 +2332,7 @@ audio[controls] { min-height: 48px; }
       <a class="go-day" href="#lw-sayings">Sayings of my life &rarr;</a>
       <a class="go-day" href="#lw-complete">Completing from within &rarr;</a>
     </section>
+    <p class="fn-mark"><span class="fn-dot" aria-hidden="true"></span><span>Your <a class="go-day" href="#lw-notes" style="display:inline;min-height:0">field notes</a> are a well to draw from. Read back through them, and gather the lines you would want someone to have.</span></p>
     <a class="go-day" href="#lw-keep" style="margin-top:1.2rem">Related practice: Ways to keep and share what you write &rarr;</a>
   </main>
 
@@ -5079,6 +5221,7 @@ const views = { home: document.getElementById("view-home"), wholeness: document.
   "lw-story": document.getElementById("view-lw-story"),
   "lw-dreams": document.getElementById("view-lw-dreams"),
   "lw-begin": document.getElementById("view-lw-begin"),
+  "lw-notes": document.getElementById("view-lw-notes"),
   "lw-back": document.getElementById("view-lw-back"),
   "lw-hurt": document.getElementById("view-lw-hurt"),
   "lw-here": document.getElementById("view-lw-here"),
@@ -5296,10 +5439,19 @@ document.getElementById("go-read").addEventListener("click", () => {
 
 show();
 
+/* Field notes figure and copy button */
+{const svg=document.getElementById('fn-svg'),gold=[2,11,17,22,32,36],pts=[];
+for(let i=0;i<42;i++){const r=Math.floor(i/7),c=i%7,x=r%2?6-c:c;pts.push([50+x*70,32+r*53+Math.sin(x*1.05+r*.6)*9])}
+const smooth=p=>{let d='M'+p[0];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}return d};
+const draw=()=>{svg.innerHTML=`<path class="fn-path" d="${smooth(pts)}"/><path class="fn-thread" pathLength="1" d="${smooth(gold.map(i=>pts[i]))}"/>`+pts.map((p,i)=>`<circle class="${i%7==6?'fn-rest':'fn-day'}" style="--i:${i}" cx="${p[0]}" cy="${p[1]}" r="${i%7==6?9:6}"/>`).join('')+gold.map((i,g)=>`<circle class="fn-gold" style="--g:${g}" cx="${pts[i][0]}" cy="${pts[i][1]}" r="10"/>`).join('')};
+addEventListener('hashchange',()=>{if(location.hash.split('/')[0]==='#lw-notes')draw()});draw();document.getElementById('fn-play').addEventListener('click',draw);
+const note=document.getElementById('fn-copy-note'),pr=document.getElementById('fn-prompt');
+document.getElementById('fn-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pr.textContent);note.textContent='Copied. Paste it into your AI, then add your notes.'}catch(e){getSelection().selectAllChildren(pr);note.textContent='The words are selected. Copy them from here.'}})}
+
 (function(){
   const fig=document.querySelector(".lwfig"); if(!fig) return;
-  const cap=document.getElementById("lwfig-cap"), btn=document.getElementById("lwfig-play"), N={"begin": "Before we begin", "back": "Looking back at the past", "hurt": "Holding what hurts", "here": "Being with the present", "ahead": "Looking ahead at the future", "share": "Keeping and sharing"};
-  const ORDER=["begin","back","hurt","here","ahead","share"], STEP=5500;
+  const cap=document.getElementById("lwfig-cap"), btn=document.getElementById("lwfig-play"), N={"begin": "Before we begin", "notes": "Field notes of my life, every day", "back": "Looking back at the past", "hurt": "Holding what hurts", "here": "Being with the present", "ahead": "Looking ahead at the future", "share": "Keeping and sharing"};
+  const ORDER=["begin","notes","back","hurt","here","ahead","share"], STEP=5500;
   const links={}, labs={}; fig.querySelectorAll("svg a").forEach(a=>links[a.dataset.k]=a); fig.querySelectorAll(".zl").forEach(t=>labs[t.dataset.k]=t);
   let cur=null, i=0, timer=null, playing=false;
   function sel(k){ fig.querySelectorAll(".on").forEach(x=>x.classList.remove("on")); links[k].classList.add("on"); labs[k].classList.add("on"); cur=k; cap.textContent=N[k]; }
